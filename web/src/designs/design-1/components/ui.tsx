@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import type { ReactNode } from 'react';
+import { Reveal } from './effects';
 
 export function Container({ children, className = '' }: { children: ReactNode; className?: string }) {
   return <div className={`mx-auto max-w-7xl px-5 md:px-8 ${className}`}>{children}</div>;
@@ -25,11 +26,11 @@ export function SectionHeading({
   light?: boolean;
 }) {
   return (
-    <div className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
+    <Reveal className={center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}>
       <Eyebrow light={light}>{eyebrow}</Eyebrow>
       <h2 className={`mt-3 text-3xl font-extrabold tracking-tight md:text-4xl ${light ? 'text-white' : 'text-d1-navy'}`}>{title}</h2>
       {intro && <p className={`mt-4 text-base ${light ? 'text-slate-300' : ''}`}>{intro}</p>}
-    </div>
+    </Reveal>
   );
 }
 
@@ -42,7 +43,7 @@ export function Button({ href, children, variant = 'primary', className = '' }: 
     white: 'bg-white text-d1-blue hover:bg-blue-50',
     'ghost-light': 'border border-white/40 text-white hover:bg-white/10',
   }[variant];
-  const cls = `inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 font-semibold transition ${styles} ${className}`;
+  const cls = `d1-btn-shine inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 font-semibold transition duration-300 hover:-translate-y-0.5 ${styles} ${className}`;
   return /^(tel:|mailto:|https?:)/.test(href) ? (
     <a href={href} className={cls}>{children}</a>
   ) : (

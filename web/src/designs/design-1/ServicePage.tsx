@@ -7,6 +7,7 @@ import { site } from '@/shared/data/site';
 import { icons } from '@/shared/icons';
 import { link } from '@/shared/lib/paths';
 import { BASE } from './config';
+import { HeroBackdrop, MetalTail } from './components/effects';
 import { PreFooterCta } from './components/Footer';
 import { Button, Container, SectionHeading, Tag } from './components/ui';
 
@@ -20,21 +21,21 @@ export function ServicePage({ service: s }: { service: Service }) {
     <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-d1-sky to-white">
-        <div className="dot-bg absolute inset-0 opacity-50" />
+        <HeroBackdrop particles={10} />
         <Container className="relative grid items-center gap-12 py-16 md:py-24 lg:grid-cols-5">
           <div className="lg:col-span-3">
-            <nav className="text-xs text-slate-500" aria-label="Breadcrumb">
+            <nav className="d1-fade-up text-xs text-slate-500" aria-label="Breadcrumb">
               <Link to={BASE} className="hover:text-d1-blue">Home</Link> / <Link to={link(BASE, '/solutions')} className="hover:text-d1-blue">Services</Link> / <span className="text-d1-navy">{s.name}</span>
             </nav>
             <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-1.5 text-xs font-semibold text-d1-blue"><Icon size={14} /> {s.name}</span>
-            <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-d1-navy md:text-5xl">{s.heroTitle}</h1>
-            <p className="mt-5 max-w-2xl text-lg">{s.heroIntro}</p>
+            <h1 style={{ ['--d' as string]: '120ms' }} className="d1-fade-up mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-d1-navy md:text-5xl"><MetalTail text={s.heroTitle} /></h1>
+            <p style={{ ['--d' as string]: '260ms' }} className="d1-fade-up mt-5 max-w-2xl text-lg">{s.heroIntro}</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button href={link(BASE, '/contact#schedule')}>Schedule a free consultation</Button>
               <Button href={site.phoneHref} variant="outline"><Phone size={16} /> Talk with an expert</Button>
             </div>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60 lg:col-span-2">
+          <div className="d1-lift rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-slate-200/60 lg:col-span-2">
             <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-blue">What you get</div>
             <ul className="mt-5 space-y-4">
               {s.understanding.points.map((p) => (
@@ -50,9 +51,9 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading eyebrow="Understanding the discipline" title={s.understanding.title} intro={s.understanding.intro} />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <div data-stagger className="mt-10 grid gap-6 md:grid-cols-3">
             {s.understanding.cards.map((c, i) => (
-              <div key={c.title} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+              <div key={c.title} className="d1-lift rounded-2xl border border-slate-200 bg-slate-50 p-7">
                 <div className="font-extrabold text-d1-blue">0{i + 1}</div>
                 <h3 className="mt-3 text-lg font-bold text-d1-navy">{c.title}</h3>
                 <p className="mt-2 text-sm">{c.text}</p>
@@ -66,9 +67,9 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="bg-slate-50 py-16 md:py-24">
         <Container>
           <SectionHeading center eyebrow="The business case" title={`Why businesses invest in ${s.name.toLowerCase()}`} />
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div data-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {s.benefits.map((b, i) => (
-              <div key={b.title} className="rounded-2xl border border-slate-200 bg-white p-7 text-center">
+              <div key={b.title} className="d1-lift rounded-2xl border border-slate-200 bg-white p-7 text-center">
                 <div className="mx-auto grid h-11 w-11 place-items-center rounded-full bg-d1-blue font-bold text-white">{i + 1}</div>
                 <h3 className="mt-4 font-bold text-d1-navy">{b.title}</h3>
                 <p className="mt-2 text-sm">{b.text}</p>
@@ -82,9 +83,9 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="py-16 md:py-24">
         <Container>
           <SectionHeading eyebrow="What we build" title="What you can commission — and what each one ships with" />
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <div data-stagger className="mt-12 grid gap-6 md:grid-cols-2">
             {s.offerings.map((o, i) => (
-              <div key={o.title} className="rounded-2xl border border-slate-200 p-7 transition hover:border-d1-blue/40 hover:shadow-lg">
+              <div key={o.title} className="d1-lift rounded-2xl border border-slate-200 p-7 transition hover:border-d1-blue/40 hover:shadow-lg">
                 <div className="flex items-start justify-between gap-4">
                   <div><h3 className="text-lg font-bold text-d1-navy">{o.title}</h3><p className="mt-1 text-sm">{o.text}</p></div>
                   <span className="text-sm font-extrabold text-blue-200">0{i + 1}</span>
@@ -122,7 +123,7 @@ export function ServicePage({ service: s }: { service: Service }) {
         <Container className="grid gap-14 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Industries" title="The same discipline, shaped to your sector" />
-            <div className="mt-8 grid grid-cols-2 gap-3">
+            <div data-stagger className="mt-8 grid grid-cols-2 gap-3">
               {s.industrySlugs.map((slug) => {
                 const ind = industries.find((x) => x.slug === slug);
                 if (!ind) return null;
@@ -155,7 +156,7 @@ export function ServicePage({ service: s }: { service: Service }) {
         <Container className="grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Why Nexora" title="Why teams choose us" />
-            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+            <ul data-stagger className="mt-8 grid gap-3 sm:grid-cols-2">
               {s.whyUs.map((w) => <li key={w} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-d1-navy"><Check size={18} className="text-d1-blue" />{w}</li>)}
               {site.certifications.map((c) => <li key={c} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 text-sm font-semibold text-d1-navy"><Check size={18} className="text-d1-blue" />{c} certified</li>)}
             </ul>
@@ -172,10 +173,10 @@ export function ServicePage({ service: s }: { service: Service }) {
         <section className="py-16 md:py-24">
           <Container>
             <SectionHeading eyebrow="Proof of work" title="Work that has already shipped" />
-            <div className="mt-10 grid overflow-hidden rounded-2xl border border-slate-200 md:grid-cols-5">
+            <div data-stagger className="d1-lift mt-10 grid overflow-hidden rounded-2xl border border-slate-200 md:grid-cols-5">
               <div className="bg-gradient-to-br from-d1-blue to-[#60A5FA] p-8 text-white md:col-span-2">
                 <span className="rounded-full bg-white/20 px-3 py-1 text-xs">{cs.category} · {cs.industry}</span>
-                <div className="mt-8 grid grid-cols-3 gap-3 text-center">
+                <div data-stagger className="mt-8 grid grid-cols-3 gap-3 text-center">
                   {cs.metrics.map((m) => <div key={m.label}><div className="text-2xl font-extrabold">{m.value}</div><div className="text-[11px] text-blue-100">{m.label}</div></div>)}
                 </div>
               </div>
@@ -195,9 +196,9 @@ export function ServicePage({ service: s }: { service: Service }) {
       <section className="bg-slate-50 py-16 md:py-20">
         <Container>
           <div className="flex items-end justify-between"><SectionHeading eyebrow="Related" title="Other services" /><Link to={link(BASE, '/solutions')} className="text-sm font-semibold text-d1-blue">All services →</Link></div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
+          <div data-stagger className="mt-8 grid gap-6 md:grid-cols-3">
             {related.map((r) => (
-              <Link key={r.slug} to={link(BASE, `/solutions/${r.slug}`)} className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg">
+              <Link key={r.slug} to={link(BASE, `/solutions/${r.slug}`)} className="d1-lift rounded-2xl border border-slate-200 bg-white p-6 transition hover:shadow-lg">
                 <h3 className="font-bold text-d1-navy">{r.name}</h3><p className="mt-1 text-sm">{r.short}</p>
               </Link>
             ))}

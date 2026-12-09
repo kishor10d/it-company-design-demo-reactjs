@@ -33,3 +33,15 @@ export const promises = [
   'Scope, change control and billing agreed up front',
   'Code, documentation and access handed over to you',
 ] as const;
+
+/** Business problems shown in the "Challenges we solve" scroll scene. */
+export const challenges = [
+  'Software slowing you down',
+  'Too much manual work',
+  'Systems that don’t talk',
+  'Reports take days',
+  'Customers find it hard to use',
+  'Not sure where AI fits',
+  'Downtime keeps hitting',
+  'No one owns the roadmap',
+] as const;

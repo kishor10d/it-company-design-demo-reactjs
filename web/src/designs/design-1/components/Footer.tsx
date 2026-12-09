@@ -5,19 +5,30 @@ import { link } from '@/shared/lib/paths';
 import { BASE } from '../config';
 import { Logo } from './Logo';
 import { Button, Container } from './ui';
+import { Metal, Reveal } from './effects';
 
 export function PreFooterCta() {
   return (
     <section className="pb-16 md:pb-24">
       <Container>
-        <div className="rounded-3xl bg-gradient-to-r from-d1-blue to-d1-blue-dark p-10 text-center md:p-16">
-          <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">Let&apos;s build what your business needs next.</h2>
-          <p className="mt-4 text-blue-100">A 30-minute discovery call. Free, no commitment.</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button href={link(BASE, '/contact')} variant="white">Let&apos;s Connect</Button>
-            <Button href={site.phoneHref} variant="ghost-light">Call {site.phone}</Button>
+        <Reveal variant="scale">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-d1-blue to-d1-blue-dark p-10 text-center md:p-16">
+            {/* animated light */}
+            <div className="d1-blob -left-16 -top-16 h-64 w-64 bg-sky-300/40" aria-hidden />
+            <div className="d1-blob -bottom-20 -right-10 h-72 w-72 bg-indigo-300/40" style={{ animationDuration: '15s' }} aria-hidden />
+            <div className="stripes pointer-events-none absolute inset-0 opacity-30" aria-hidden />
+            <div className="relative">
+              <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">
+                Let&apos;s build what your business <Metal light>needs next.</Metal>
+              </h2>
+              <p className="mt-4 text-blue-100">A 30-minute discovery call. Free, no commitment.</p>
+              <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <Button href={link(BASE, '/contact')} variant="white">Let&apos;s Connect</Button>
+                <Button href={site.phoneHref} variant="ghost-light">Call {site.phone}</Button>
+              </div>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

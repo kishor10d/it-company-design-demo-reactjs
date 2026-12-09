@@ -5,6 +5,7 @@ import { promises } from '@/shared/data/home';
 import { icons } from '@/shared/icons';
 import { link } from '@/shared/lib/paths';
 import { BASE } from './config';
+import { HeroBackdrop } from './components/effects';
 import { PreFooterCta } from './components/Footer';
 import { Button, Container, SectionHeading, Tag } from './components/ui';
 
@@ -18,11 +19,11 @@ export function SolutionsPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-gradient-to-b from-d1-sky to-white">
-        <div className="dot-bg absolute inset-0 opacity-50" />
+        <HeroBackdrop particles={10} />
         <Container className="relative py-16 md:py-24">
-          <nav className="text-xs text-slate-500" aria-label="Breadcrumb"><Link to={BASE} className="hover:text-d1-blue">Home</Link> / <span className="text-d1-navy">Services</span></nav>
-          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-d1-navy md:text-6xl">Start with the problem, <span className="text-d1-blue">not the service list.</span></h1>
-          <p className="mt-6 max-w-2xl text-lg">Every engagement is organised around a stage of the technology lifecycle. Pick the stage you are in — we cover the rest end to end.</p>
+          <nav className="d1-fade-up text-xs text-slate-500" aria-label="Breadcrumb"><Link to={BASE} className="hover:text-d1-blue">Home</Link> / <span className="text-d1-navy">Services</span></nav>
+          <h1 style={{ ['--d' as string]: '120ms' }} className="d1-fade-up mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-d1-navy md:text-6xl">Start with the problem, <span className="d1-metal">not the service list.</span></h1>
+          <p style={{ ['--d' as string]: '260ms' }} className="d1-fade-up mt-6 max-w-2xl text-lg">Every engagement is organised around a stage of the technology lifecycle. Pick the stage you are in — we cover the rest end to end.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {stages.map((s, i) => (
               <a key={s.id} href={`#${s.id.toLowerCase()}`} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-d1-navy shadow-sm hover:border-d1-blue hover:text-d1-blue">
@@ -46,11 +47,11 @@ export function SolutionsPage() {
                   <p className="text-sm">{stage.text}</p>
                 </div>
               </div>
-              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+              <div data-stagger className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {list.map((s) => {
                   const Icon = icons[s.icon];
                   return (
-                    <article key={s.slug} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
+                    <article key={s.slug} className="d1-lift flex flex-col rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
                       <div className="grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-d1-blue"><Icon size={22} /></div>
                       <h3 className="mt-5 text-lg font-bold text-d1-navy">{s.name}</h3>
                       <p className="mt-2 text-sm">{s.short}</p>

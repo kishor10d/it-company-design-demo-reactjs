@@ -2,6 +2,7 @@ import { Link } from 'react-router';
 import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { CaseStudy } from '@/shared/data/caseStudies';
+import { Metal } from './effects';
 
 export function CaseCarousel({ items, allHref }: { items: CaseStudy[]; allHref: string }) {
   const [i, setI] = useState(0);
@@ -13,7 +14,7 @@ export function CaseCarousel({ items, allHref }: { items: CaseStudy[]; allHref: 
       <div className="flex items-end justify-between">
         <div>
           <div className="text-xs font-bold uppercase tracking-[.2em] text-blue-300">Proof of impact</div>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white md:text-4xl">Work that has already shipped</h2>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-white md:text-4xl">Work that has <Metal light>already shipped</Metal></h2>
         </div>
         <div className="hidden gap-3 md:flex">
           <button onClick={() => go(-1)} aria-label="Previous case study" className="grid h-11 w-11 place-items-center rounded-full border border-slate-500 text-slate-300 hover:border-white hover:text-white"><ArrowLeft size={18} /></button>
@@ -21,7 +22,7 @@ export function CaseCarousel({ items, allHref }: { items: CaseStudy[]; allHref: 
         </div>
       </div>
 
-      <div className="mt-12 grid overflow-hidden rounded-2xl bg-d1-navy-2 md:grid-cols-2" aria-live="polite">
+      <div key={c.slug} className="d1-fade-up mt-12 grid overflow-hidden rounded-2xl bg-d1-navy-2 md:grid-cols-2" aria-live="polite">
         <div className="relative h-56 bg-gradient-to-br from-d1-blue to-[#60A5FA] md:h-auto md:min-h-[360px]">
           <div className="absolute inset-6 rounded-xl bg-white/90 p-5 shadow-2xl md:inset-8">
             <div className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-300" /><i className="h-2.5 w-2.5 rounded-full bg-amber-300" /><i className="h-2.5 w-2.5 rounded-full bg-green-300" /></div>
