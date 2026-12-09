@@ -1,0 +1,3 @@
+# Demo phase — block crawlers. Change to "Allow: /" when the chosen design goes live.
+User-agent: *
+Disallow: /

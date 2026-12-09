@@ -1,0 +1,91 @@
+import { Link } from 'react-router';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { engagementSteps } from '@/shared/data/home';
+import { clientMix, offices, site, stats } from '@/shared/data/site';
+import { BASE } from './config';
+import { ContactForm } from './components/ContactForm';
+import { Button, Container, SectionHeading } from './components/ui';
+
+export function ContactPage() {
+  return (
+    <>
+      <section className="relative overflow-hidden bg-gradient-to-b from-d1-sky to-white">
+        <div className="dot-bg absolute inset-0 opacity-50" />
+        <Container className="relative py-16 md:py-20">
+          <nav className="text-xs text-slate-500" aria-label="Breadcrumb"><Link to={BASE} className="hover:text-d1-blue">Home</Link> / <span className="text-d1-navy">Contact</span></nav>
+          <h1 className="mt-5 max-w-3xl text-4xl font-extrabold tracking-tight text-d1-navy md:text-6xl">Talk to us about your next <span className="text-d1-blue">technology project.</span></h1>
+          <p className="mt-6 max-w-2xl text-lg">Tell us what you are trying to achieve. A specialist — not a salesperson — will reply within one business day.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button href="#schedule">Schedule a free consultation</Button>
+            <Button href={site.phoneHref} variant="outline"><Phone size={16} /> {site.phone}</Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Form + side panel */}
+      <section id="schedule" className="scroll-mt-24 py-14 md:py-20">
+        <Container className="grid gap-10 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <SectionHeading eyebrow="Free consultation" title="Help us understand you quickly" intro="Four short steps. Takes about two minutes." />
+            <div className="mt-8"><ContactForm /></div>
+          </div>
+          <aside className="space-y-6">
+            <div className="rounded-2xl bg-d1-navy p-7 text-slate-300">
+              <div className="text-xs font-bold uppercase tracking-[.2em] text-blue-300">Why teams choose us</div>
+              <dl className="mt-5 grid grid-cols-2 gap-5">
+                {stats.map((s) => <div key={s.label}><dd className="text-2xl font-extrabold text-white">{s.value}{s.suffix}</dd><dt className="text-xs">{s.label}</dt></div>)}
+              </dl>
+              <div className="mt-6 border-t border-white/10 pt-5 text-sm">
+                {clientMix.map((m) => <div key={m.label} className="flex justify-between py-1"><span>{m.label}</span><span className="font-bold text-white">{m.value}</span></div>)}
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">{site.certifications.map((c) => <span key={c} className="rounded bg-white/10 px-3 py-1.5 text-xs">{c}</span>)}</div>
+            </div>
+            <div className="rounded-2xl border border-slate-200 p-7">
+              <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-blue">Prefer email?</div>
+              <a href={`mailto:${site.email}`} className="mt-3 flex items-center gap-2 font-semibold text-d1-navy hover:text-d1-blue"><Mail size={16} /> {site.email}</a>
+              <a href={`mailto:${site.businessEmail}`} className="mt-2 flex items-center gap-2 font-semibold text-d1-navy hover:text-d1-blue"><Mail size={16} /> {site.businessEmail}</a>
+            </div>
+          </aside>
+        </Container>
+      </section>
+
+      {/* Process */}
+      <section className="bg-slate-50 py-16 md:py-20">
+        <Container>
+          <SectionHeading center eyebrow="Getting started" title="A clear path from first conversation to live system" />
+          <ol className="mt-12 grid gap-5 md:grid-cols-5">
+            {engagementSteps.map((s, i) => (
+              <li key={s.title} className="rounded-2xl border border-slate-200 bg-white p-6">
+                <div className="flex items-center justify-between"><span className="grid h-9 w-9 place-items-center rounded-full bg-d1-blue text-sm font-bold text-white">{i + 1}</span><span className="text-xs font-semibold text-d1-blue">{s.when}</span></div>
+                <h3 className="mt-4 font-bold text-d1-navy">{s.title}</h3>
+                <p className="mt-1 text-sm">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+        </Container>
+      </section>
+
+      {/* Offices */}
+      <section className="py-16 md:py-20">
+        <Container>
+          <SectionHeading eyebrow="Let's meet" title="Our offices" />
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {offices.map((o) => (
+              <div key={o.id} className="rounded-2xl border border-slate-200 p-8">
+                <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-blue">{o.label}</div>
+                <h3 className="mt-2 text-2xl font-bold text-d1-navy">{o.city}</h3>
+                <ul className="mt-5 space-y-3 text-sm">
+                  <li className="flex gap-3"><MapPin size={18} className="shrink-0 text-d1-blue" />{o.address}</li>
+                  <li className="flex gap-3"><Clock size={18} className="shrink-0 text-d1-blue" />{o.hours}</li>
+                  <li className="flex gap-3"><Phone size={18} className="shrink-0 text-d1-blue" /><a href={o.phoneHref} className="hover:text-d1-blue">{o.phone}</a></li>
+                  <li className="flex gap-3"><Mail size={18} className="shrink-0 text-d1-blue" /><a href={`mailto:${o.email}`} className="hover:text-d1-blue">{o.email}</a></li>
+                </ul>
+                <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-semibold text-d1-blue hover:underline">View on map →</a>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+    </>
+  );
+}
