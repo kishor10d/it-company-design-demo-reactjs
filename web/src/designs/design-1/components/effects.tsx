@@ -86,23 +86,25 @@ export function WordReveal({ text, start = 0, step = 70, wordClassName = '' }: {
   );
 }
 
-/** Light, animated hero background: glow blobs, drifting dot grid, twinkling particles, sweeping light. */
+/** Dark, animated hero background (Sumago-style): twinkling starfield, red glow, drifting particles, sweeping light. */
 export function HeroBackdrop({ particles = 14 }: { particles?: number }) {
   // deterministic pseudo-random positions (same on every render)
   const dots = Array.from({ length: particles }, (_, i) => {
     const r = (n: number) => ((Math.sin(i * 9301 + n * 49297) * 233280) % 1 + 1) % 1;
-    return { left: `${(r(1) * 100).toFixed(2)}%`, top: `${(r(2) * 90 + 5).toFixed(2)}%`, size: 3 + Math.round(r(3) * 4), delay: `${(r(4) * 6).toFixed(2)}s` };
+    return { left: `${(r(1) * 100).toFixed(2)}%`, top: `${(r(2) * 90 + 5).toFixed(2)}%`, size: 2 + Math.round(r(3) * 3), delay: `${(r(4) * 6).toFixed(2)}s` };
   });
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      <div className="d1-dot-pan absolute inset-0 opacity-70" />
-      <div className="d1-blob -left-24 top-10 h-72 w-72 bg-blue-300/50" />
-      <div className="d1-blob -right-20 top-40 h-80 w-80 bg-sky-200/70" style={{ animationDuration: '15s' }} />
-      <div className="d1-blob bottom-0 left-1/3 h-64 w-64 bg-indigo-200/50" style={{ animationDuration: '18s', animationDelay: '-4s' }} />
-      <div className="d1-sweep-line absolute left-0 right-0 top-[38%] mx-auto h-px w-2/3 bg-gradient-to-r from-transparent via-d1-blue/40 to-transparent" />
+      <div className="d1-stars absolute inset-0" />
+      <div className="d1-stars d1-stars-2 absolute inset-0" />
+      <div className="d1-red-glow absolute inset-0" />
+      <div className="d1-blob -left-24 top-10 h-72 w-72 bg-red-600/25" />
+      <div className="d1-blob -right-20 top-40 h-80 w-80 bg-rose-500/15" style={{ animationDuration: '15s' }} />
+      <div className="d1-sweep-line absolute left-0 right-0 top-[38%] mx-auto h-px w-2/3 bg-gradient-to-r from-transparent via-d1-brand/50 to-transparent" />
       {dots.map((d, i) => (
         <span key={i} className="d1-particle" style={{ left: d.left, top: d.top, width: d.size, height: d.size, ['--d' as string]: d.delay }} />
       ))}
+      <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-d1-night to-transparent" />
     </div>
   );
 }
@@ -111,8 +113,8 @@ export function HeroBackdrop({ particles = 14 }: { particles?: number }) {
 export function PingDot({ className = '' }: { className?: string }) {
   return (
     <span className={`relative inline-flex h-2 w-2 ${className}`}>
-      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-d1-blue opacity-60" />
-      <span className="relative inline-flex h-2 w-2 rounded-full bg-d1-blue" />
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-d1-brand opacity-60" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-d1-brand" />
     </span>
   );
 }
@@ -120,8 +122,8 @@ export function PingDot({ className = '' }: { className?: string }) {
 /** Animated "scroll down" mouse. */
 export function ScrollMouse() {
   return (
-    <div className="mx-auto flex h-9 w-6 justify-center rounded-full border-2 border-d1-navy/25 pt-1.5" aria-hidden>
-      <span className="d1-mouse-dot h-2 w-1 rounded-full bg-d1-blue" />
+    <div className="mx-auto flex h-9 w-6 justify-center rounded-full border-2 border-white/30 pt-1.5" aria-hidden>
+      <span className="d1-mouse-dot h-2 w-1 rounded-full bg-d1-brand" />
     </div>
   );
 }
@@ -146,12 +148,12 @@ export function FlowLines() {
       <span className="d1-beam left-0 top-[64%] w-[30%]" style={{ ['--d' as string]: '-6s', animationDuration: '18s' }} />
       <span className="d1-beam left-0 top-[86%] w-[26%]" style={{ ['--d' as string]: '-10s', animationDuration: '16s' }} />
       <svg className="absolute inset-0 h-full w-full opacity-40" viewBox="0 0 1200 600" preserveAspectRatio="none">
-        <g fill="none" stroke="#60A5FA" strokeWidth="1">
+        <g fill="none" stroke="#EF4A4E" strokeWidth="1">
           <path className="d1-flow" d="M0 140 C 220 80, 360 220, 600 150 S 980 60, 1200 130" />
           <path className="d1-flow" style={{ animationDuration: '24s' }} d="M0 420 C 260 360, 420 500, 640 430 S 1000 340, 1200 420" />
           <path className="d1-flow" style={{ animationDuration: '30s', animationDirection: 'reverse' }} d="M0 290 C 300 250, 520 330, 760 280 S 1050 240, 1200 280" />
         </g>
-        <g fill="#93C5FD">
+        <g fill="#FF8F91">
           {[[120, 108], [600, 150], [980, 88], [300, 455], [880, 380], [760, 280]].map(([cx, cy], i) => (
             <circle key={i} className="d1-node" cx={cx} cy={cy} r="3" style={{ ['--d' as string]: `${i * 0.6}s` }} />
           ))}
@@ -223,7 +225,7 @@ export function ChallengeScene({ items, heading }: { items: readonly string[]; h
             {items.map((t, i) => (
               <span
                 key={t}
-                className={`d1-cloud-word font-extrabold uppercase tracking-tight ${sizes[i % sizes.length]} ${i % 3 === 0 ? '' : 'text-d1-navy/80'}`}
+                className={`d1-cloud-word font-extrabold uppercase tracking-tight ${sizes[i % sizes.length]} ${i % 3 === 0 ? '' : 'text-d1-ink/80'}`}
                 style={{ ['--d' as string]: `${i * 60}ms` }}
               >
                 {i % 3 === 0 ? <Metal>{t}</Metal> : t}
@@ -236,7 +238,7 @@ export function ChallengeScene({ items, heading }: { items: readonly string[]; h
         {!reduced && (
           <div className="mt-6 flex justify-center gap-1.5" aria-hidden>
             {items.map((t, i) => (
-              <span key={t} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-6 bg-d1-blue' : i < active || showCloud ? 'w-1.5 bg-d1-blue/60' : 'w-1.5 bg-slate-300'}`} />
+              <span key={t} className={`h-1.5 rounded-full transition-all duration-500 ${i === active ? 'w-6 bg-d1-brand' : i < active || showCloud ? 'w-1.5 bg-d1-brand/60' : 'w-1.5 bg-neutral-300'}`} />
             ))}
           </div>
         )}
@@ -289,7 +291,7 @@ export function useStaggerReveal(root: React.RefObject<HTMLElement | null>) {
 }
 
 /** Renders a sentence with its last `words` words in metallic shine. */
-export function MetalTail({ text, words = 3 }: { text: string; words?: number }) {
+export function MetalTail({ text, words = 3, light = false }: { text: string; words?: number; light?: boolean }) {
   const parts = text.split(' ');
   const head = parts.slice(0, Math.max(parts.length - words, 0)).join(' ');
   const tail = parts.slice(-words).join(' ');
@@ -297,7 +299,7 @@ export function MetalTail({ text, words = 3 }: { text: string; words?: number })
     <>
       {head}
       {head ? ' ' : ''}
-      <span className="d1-metal">{tail}</span>
+      <span className={light ? 'd1-metal-light' : 'd1-metal'}>{tail}</span>
     </>
   );
 }

@@ -6,9 +6,9 @@ const designs = [
   {
     id: 'design-1',
     name: 'Corporate Clean',
-    palette: ['#0B1F44', '#2563EB', '#EFF5FF', '#FFFFFF'],
+    palette: ['#0A0708', '#D73438', '#F5F5F6', '#FFFFFF'],
     font: 'Plus Jakarta Sans',
-    text: 'Trustworthy, enterprise feel. Classic top navigation, centred hero, card grids and a case-study carousel.',
+    text: 'Red on near-black and white (Sumago-style). Classic top navigation, dark animated hero, card grids, scroll effects and a case-study carousel.',
   },
   {
     id: 'design-2',

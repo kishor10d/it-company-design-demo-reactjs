@@ -20,28 +20,28 @@ export function HomePage() {
   return (
     <>
       {/* ───────── Hero ───────── */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-d1-sky to-white">
+      <section className="relative overflow-hidden bg-d1-night">
         <HeroBackdrop />
-        <div className="relative mx-auto max-w-5xl px-5 pb-10 pt-16 text-center md:px-8 md:pt-24">
-          <span className="d1-fade-up inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white/90 px-4 py-1.5 text-xs font-semibold text-d1-blue shadow-sm backdrop-blur">
+        <div className="relative mx-auto max-w-5xl px-5 pb-28 pt-16 text-center md:px-8 md:pt-24">
+          <span className="d1-fade-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
             <PingDot /> Trusted technology partner since {site.foundedYear}
           </span>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-d1-navy md:text-6xl">
+          <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-white md:text-6xl">
             <WordReveal text="Technology consulting & product engineering" start={150} />
             <br className="hidden md:block" />{' '}
             {/* the metallic phrase reveals as one unit so its light sweep stays continuous */}
             <span className="d1-word" style={{ ['--d' as string]: '620ms' }}>
-              <span className="d1-metal">for businesses that need to move forward.</span>
+              <span className="d1-metal-light">for businesses that need to move forward.</span>
             </span>
           </h1>
 
-          <p className="d1-fade-up mx-auto mt-6 max-w-2xl text-base md:text-lg" style={{ ['--d' as string]: '1150ms' }}>
+          <p className="d1-fade-up mx-auto mt-6 max-w-2xl text-base text-white/70 md:text-lg" style={{ ['--d' as string]: '1150ms' }}>
             We advise, build, automate and sustain the software your operations run on — for enterprises, startups and government.
           </p>
           <div className="d1-fade-up mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={{ ['--d' as string]: '1300ms' }}>
             <Button href={link(BASE, '/contact#schedule')}>Schedule a free consultation</Button>
-            <Button href={site.phoneHref} variant="outline"><Phone size={16} /> Talk with an expert</Button>
+            <Button href={site.phoneHref} variant="ghost-light"><Phone size={16} /> Talk with an expert</Button>
           </div>
 
           <p className="d1-fade-up d1-text-shine mt-12 text-sm font-bold uppercase tracking-[0.32em] md:text-lg" style={{ ['--d' as string]: '1500ms' }}>
@@ -50,10 +50,13 @@ export function HomePage() {
           <div className="d1-fade-up mt-8" style={{ ['--d' as string]: '1700ms' }}><ScrollMouse /></div>
         </div>
 
-        {/* stats */}
-        <div className="relative mx-auto max-w-6xl px-5 pb-16 md:px-8">
+      </section>
+
+      {/* ───────── Stats (card overlapping the dark hero edge) ───────── */}
+      <section className="relative bg-white">
+        <div className="relative z-10 mx-auto -mt-16 max-w-6xl px-5 pb-8 md:px-8">
           <Reveal variant="scale">
-            <dl className="grid grid-cols-2 divide-slate-200 rounded-2xl border border-slate-200 bg-white/90 shadow-xl shadow-slate-200/60 backdrop-blur md:grid-cols-4 md:divide-x">
+            <dl className="grid grid-cols-2 divide-neutral-200 rounded-2xl border border-neutral-200 bg-white/90 shadow-xl shadow-neutral-200/60 backdrop-blur md:grid-cols-4 md:divide-x">
               {stats.map((s) => (
                 <div key={s.label} className="p-6 text-center md:p-8">
                   <dd className="d1-metal-ink text-4xl font-extrabold tracking-tight md:text-5xl"><CountUp value={s.value} suffix={s.suffix} /></dd>
@@ -77,15 +80,15 @@ export function HomePage() {
                 <Reveal key={p.no} delay={i * 110}>
                   <Link
                     to={link(BASE, `/solutions/${p.serviceSlug}`)}
-                    className={`d1-lift d1-glow-border group block h-full rounded-2xl p-7 ${featured ? 'bg-d1-blue text-blue-100 shadow-xl shadow-blue-600/25' : 'border border-slate-200 bg-slate-50 hover:bg-white'}`}
+                    className={`d1-lift d1-glow-border group block h-full rounded-2xl p-7 ${featured ? 'bg-d1-brand text-red-100 shadow-xl shadow-red-600/25' : 'border border-neutral-200 bg-d1-mist hover:bg-white'}`}
                   >
                     <div className="flex items-center justify-between">
-                      <span className={`font-extrabold ${featured ? 'text-white' : 'text-d1-blue'}`}>{p.no}</span>
-                      <Icon size={22} className={`d1-icon ${featured ? 'text-white' : 'text-d1-blue'}`} />
+                      <span className={`font-extrabold ${featured ? 'text-white' : 'text-d1-brand'}`}>{p.no}</span>
+                      <Icon size={22} className={`d1-icon ${featured ? 'text-white' : 'text-d1-brand'}`} />
                     </div>
-                    <h3 className={`mt-3 text-xl font-bold ${featured ? 'text-white' : 'text-d1-navy'}`}>{p.title}</h3>
+                    <h3 className={`mt-3 text-xl font-bold ${featured ? 'text-white' : 'text-d1-ink'}`}>{p.title}</h3>
                     <p className="mt-2 text-sm">{p.text}</p>
-                    <div className={`mt-5 inline-flex items-center gap-1 text-sm font-semibold transition-all group-hover:gap-2 ${featured ? 'text-white' : 'text-d1-blue'}`}>Learn more <ArrowRight size={15} /></div>
+                    <div className={`mt-5 inline-flex items-center gap-1 text-sm font-semibold transition-all group-hover:gap-2 ${featured ? 'text-white' : 'text-d1-brand'}`}>Learn more <ArrowRight size={15} /></div>
                   </Link>
                 </Reveal>
               );
@@ -95,14 +98,14 @@ export function HomePage() {
       </section>
 
       {/* ───────── Challenges (pinned fly-in scene) ───────── */}
-      <section className="relative bg-gradient-to-b from-slate-50 to-white">
+      <section className="relative bg-gradient-to-b from-neutral-50 to-white">
         <div className="d1-dot-pan pointer-events-none absolute inset-0 opacity-40" aria-hidden />
         <ChallengeScene
           items={challenges}
           heading={
             <>
               <Eyebrow>Challenges we solve</Eyebrow>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-d1-navy md:text-5xl">
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-d1-ink md:text-5xl">
                 We start with your business problem — <Metal>not the technology.</Metal>
               </h2>
               <p className="mt-4">Every engagement begins with your goals, then the solution that moves the numbers that matter.</p>
@@ -112,20 +115,20 @@ export function HomePage() {
       </section>
 
       {/* ───────── Services ───────── */}
-      <section className="bg-slate-50 py-16 md:py-24">
+      <section className="bg-d1-mist py-16 md:py-24">
         <Container>
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <SectionHeading eyebrow="Our services" title={<>Services built around <Metal>your problems</Metal></>} />
-            <Reveal><Link to={link(BASE, '/solutions')} className="inline-flex items-center gap-1 text-sm font-semibold text-d1-blue transition-all hover:gap-2">Explore all services <ArrowRight size={15} /></Link></Reveal>
+            <Reveal><Link to={link(BASE, '/solutions')} className="inline-flex items-center gap-1 text-sm font-semibold text-d1-brand transition-all hover:gap-2">Explore all services <ArrowRight size={15} /></Link></Reveal>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((s, i) => {
               const Icon = icons[s.icon];
               return (
                 <Reveal key={s.slug} delay={(i % 3) * 110}>
-                  <Link to={link(BASE, `/solutions/${s.slug}`)} className="d1-lift d1-glow-border group block h-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-                    <div className="d1-icon grid h-12 w-12 place-items-center rounded-xl bg-blue-50 text-d1-blue group-hover:bg-d1-blue group-hover:text-white"><Icon size={22} /></div>
-                    <h3 className="mt-5 text-lg font-bold text-d1-navy">{s.name}</h3>
+                  <Link to={link(BASE, `/solutions/${s.slug}`)} className="d1-lift d1-glow-border group block h-full rounded-2xl border border-neutral-200 bg-white p-7 shadow-sm">
+                    <div className="d1-icon grid h-12 w-12 place-items-center rounded-xl bg-red-50 text-d1-brand group-hover:bg-d1-brand group-hover:text-white"><Icon size={22} /></div>
+                    <h3 className="mt-5 text-lg font-bold text-d1-ink">{s.name}</h3>
                     <p className="mt-2 text-sm">{s.short}</p>
                     <div className="mt-4 flex flex-wrap gap-2">{s.tags.slice(0, 2).map((t) => <Tag key={t}>{t}</Tag>)}</div>
                   </Link>
@@ -150,13 +153,13 @@ export function HomePage() {
                   <Link
                     key={ind.slug}
                     to={link(BASE, '/industries')}
-                    className="d1-lift group relative flex h-36 w-72 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-d1-sky p-5"
+                    className="d1-lift group relative flex h-36 w-72 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-gradient-to-br from-white to-d1-tint p-5"
                   >
-                    <span className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-d1-blue/10 transition-transform duration-700 group-hover:scale-150" />
-                    <span className="d1-icon relative grid h-11 w-11 place-items-center rounded-xl bg-d1-blue text-white shadow-lg shadow-blue-600/30"><Icon size={20} /></span>
-                    <span className="relative flex items-center justify-between font-bold text-d1-navy">
+                    <span className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-d1-brand/10 transition-transform duration-700 group-hover:scale-150" />
+                    <span className="d1-icon relative grid h-11 w-11 place-items-center rounded-xl bg-d1-brand text-white shadow-lg shadow-red-600/30"><Icon size={20} /></span>
+                    <span className="relative flex items-center justify-between font-bold text-d1-ink">
                       {ind.name}
-                      <ArrowRight size={16} className="text-d1-blue opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                      <ArrowRight size={16} className="text-d1-brand opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
                     </span>
                   </Link>
                 );
@@ -167,9 +170,9 @@ export function HomePage() {
       </section>
 
       {/* ───────── Case studies (dark, animated lines) ───────── */}
-      <section className="relative overflow-hidden bg-d1-navy py-16 text-slate-300 md:py-24">
+      <section className="d1-red-glow relative overflow-hidden bg-d1-ink py-16 text-neutral-300 md:py-24">
         <FlowLines />
-        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-d1-blue/30 blur-[120px]" aria-hidden />
+        <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-d1-brand/30 blur-[120px]" aria-hidden />
         <Container className="relative">
           <Reveal>
             <CaseCarousel items={caseStudies} allHref={link(BASE, '/impact')} />
@@ -182,13 +185,13 @@ export function HomePage() {
         <Container>
           <SectionHeading center eyebrow="How we deliver" title={<>From first call to <Metal>live system</Metal></>} />
           <ol className="relative mt-14 grid gap-8 md:grid-cols-6 md:gap-4">
-            <div className="absolute left-[8%] right-[8%] top-6 hidden h-0.5 overflow-hidden bg-blue-100 md:block" aria-hidden>
-              <div className="d1-sweep-line h-full w-1/3 bg-gradient-to-r from-transparent via-d1-blue to-transparent" />
+            <div className="absolute left-[8%] right-[8%] top-6 hidden h-0.5 overflow-hidden bg-red-100 md:block" aria-hidden>
+              <div className="d1-sweep-line h-full w-1/3 bg-gradient-to-r from-transparent via-d1-brand to-transparent" />
             </div>
             {deliveryProcess.map((s, i) => (
               <Reveal as="li" key={s.no} delay={i * 120} className="relative text-center">
-                <div className={`mx-auto grid h-12 w-12 place-items-center rounded-full font-bold ring-8 ring-white transition-transform duration-300 hover:scale-110 ${i === 0 ? 'bg-d1-blue text-white' : 'border-2 border-d1-blue bg-white text-d1-blue'}`}>{s.no}</div>
-                <h4 className="mt-4 font-bold text-d1-navy">{s.title}</h4>
+                <div className={`mx-auto grid h-12 w-12 place-items-center rounded-full font-bold ring-8 ring-white transition-transform duration-300 hover:scale-110 ${i === 0 ? 'bg-d1-brand text-white' : 'border-2 border-d1-brand bg-white text-d1-brand'}`}>{s.no}</div>
+                <h4 className="mt-4 font-bold text-d1-ink">{s.title}</h4>
                 <p className="mt-1 text-xs">{s.text}</p>
               </Reveal>
             ))}
@@ -198,10 +201,10 @@ export function HomePage() {
       </section>
 
       {/* ───────── Trust + testimonials ───────── */}
-      <section className="bg-slate-50 py-16 md:py-24">
+      <section className="bg-d1-mist py-16 md:py-24">
         <Container>
           <Reveal>
-            <p className="text-center text-sm font-semibold text-slate-500">
+            <p className="text-center text-sm font-semibold text-neutral-500">
               Trusted by {clientMix.map((m) => `${m.value} ${m.label.toLowerCase()}`).join(', ')}
             </p>
           </Reveal>
@@ -209,7 +212,7 @@ export function HomePage() {
         <div className="mt-8">
           <Marquee duration={30}>
             {clientLogos.map((l) => (
-              <div key={l} className="grid h-16 w-44 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-lg font-bold text-slate-400 transition-colors hover:text-d1-navy">{l}</div>
+              <div key={l} className="grid h-16 w-44 shrink-0 place-items-center rounded-lg border border-neutral-200 bg-white text-lg font-bold text-neutral-400 transition-colors hover:text-d1-ink">{l}</div>
             ))}
           </Marquee>
         </div>
@@ -217,12 +220,12 @@ export function HomePage() {
           <div className="mt-16 grid gap-6 md:grid-cols-3">
             {testimonials.map((t, i) => (
               <Reveal key={t.name} delay={i * 120}>
-                <figure className="d1-lift h-full rounded-2xl border border-slate-200 bg-white p-7">
+                <figure className="d1-lift h-full rounded-2xl border border-neutral-200 bg-white p-7">
                   <div className="flex gap-0.5 text-amber-400">{Array.from({ length: 5 }).map((_, k) => <Star key={k} size={16} fill="currentColor" />)}</div>
-                  <blockquote className="mt-4 text-d1-navy">“{t.quote}”</blockquote>
+                  <blockquote className="mt-4 text-d1-ink">“{t.quote}”</blockquote>
                   <figcaption className="mt-6 flex items-center gap-3">
-                    <div className="grid h-10 w-10 place-items-center rounded-full bg-blue-100 text-sm font-bold text-d1-blue">{t.name.split(' ').map((n) => n[0]).join('')}</div>
-                    <div><div className="text-sm font-bold text-d1-navy">{t.name}</div><div className="text-xs">{t.role}, {t.company}</div></div>
+                    <div className="grid h-10 w-10 place-items-center rounded-full bg-red-100 text-sm font-bold text-d1-brand">{t.name.split(' ').map((n) => n[0]).join('')}</div>
+                    <div><div className="text-sm font-bold text-d1-ink">{t.name}</div><div className="text-xs">{t.role}, {t.company}</div></div>
                   </figcaption>
                 </figure>
               </Reveal>
@@ -236,11 +239,11 @@ export function HomePage() {
         <Container className="grid gap-6 md:grid-cols-2">
           {offices.map((o, i) => (
             <Reveal key={o.id} variant={i === 0 ? 'left' : 'right'}>
-              <div className="d1-lift d1-glow-border h-full rounded-2xl border border-slate-200 p-8">
-                <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-blue">{o.label}</div>
-                <h3 className="mt-2 text-2xl font-bold text-d1-navy">{o.city}</h3>
+              <div className="d1-lift d1-glow-border h-full rounded-2xl border border-neutral-200 p-8">
+                <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-brand">{o.label}</div>
+                <h3 className="mt-2 text-2xl font-bold text-d1-ink">{o.city}</h3>
                 <p className="mt-2 text-sm">{o.address}<br />{o.hours}</p>
-                <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-d1-blue transition-all hover:gap-2">Get directions <ArrowRight size={15} /></a>
+                <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-d1-brand transition-all hover:gap-2">Get directions <ArrowRight size={15} /></a>
               </div>
             </Reveal>
           ))}

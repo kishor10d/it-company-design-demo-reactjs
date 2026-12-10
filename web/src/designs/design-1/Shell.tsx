@@ -10,7 +10,7 @@ export function Shell({ children }: { children: ReactNode }) {
   const mainRef = useRef<HTMLElement>(null);
   useStaggerReveal(mainRef);
   return (
-    <div className="overflow-x-clip bg-white font-jakarta text-slate-600">
+    <div className="overflow-x-clip bg-white font-jakarta text-neutral-600">
       <Header />
       <main ref={mainRef}>{children}</main>
       <Footer />

@@ -5,23 +5,23 @@ import { link } from '@/shared/lib/paths';
 import { BASE } from '../config';
 import { Logo } from './Logo';
 import { Button, Container } from './ui';
-import { Metal, Reveal } from './effects';
+import { Reveal } from './effects';
 
 export function PreFooterCta() {
   return (
     <section className="pb-16 md:pb-24">
       <Container>
         <Reveal variant="scale">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-d1-blue to-d1-blue-dark p-10 text-center md:p-16">
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-d1-brand to-d1-brand-dark p-10 text-center md:p-16">
             {/* animated light */}
-            <div className="d1-blob -left-16 -top-16 h-64 w-64 bg-sky-300/40" aria-hidden />
-            <div className="d1-blob -bottom-20 -right-10 h-72 w-72 bg-indigo-300/40" style={{ animationDuration: '15s' }} aria-hidden />
+            <div className="d1-blob -left-16 -top-16 h-64 w-64 bg-rose-300/40" aria-hidden />
+            <div className="d1-blob -bottom-20 -right-10 h-72 w-72 bg-red-300/40" style={{ animationDuration: '15s' }} aria-hidden />
             <div className="stripes pointer-events-none absolute inset-0 opacity-30" aria-hidden />
             <div className="relative">
               <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">
-                Let&apos;s build what your business <Metal light>needs next.</Metal>
+                Let&apos;s build what your business <span className="d1-text-shine">needs next.</span>
               </h2>
-              <p className="mt-4 text-blue-100">A 30-minute discovery call. Free, no commitment.</p>
+              <p className="mt-4 text-red-100">A 30-minute discovery call. Free, no commitment.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <Button href={link(BASE, '/contact')} variant="white">Let&apos;s Connect</Button>
                 <Button href={site.phoneHref} variant="ghost-light">Call {site.phone}</Button>
@@ -36,7 +36,7 @@ export function PreFooterCta() {
 
 export function Footer() {
   return (
-    <footer className="bg-d1-navy text-sm text-slate-400">
+    <footer className="bg-gradient-to-b from-[#161016] via-[#0d0a0c] to-[#080608] text-sm text-neutral-400">
       <Container className="grid gap-10 py-14 md:grid-cols-6">
         <div className="md:col-span-2">
           <Logo light />

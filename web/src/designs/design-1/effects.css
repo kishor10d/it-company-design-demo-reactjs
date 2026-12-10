@@ -8,20 +8,20 @@
 .d1-metal {
   background-image:
     linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.7) 44%, #fff 50%, rgba(255, 255, 255, 0.7) 56%, transparent 66%),
-    linear-gradient(177deg, #a9c8ff 0%, #3b82f6 22%, #2563eb 40%, #0a36a8 54%, #1d4ed8 68%, #8cb8ff 100%);
+    linear-gradient(177deg, #ffb3b4 0%, #ef4a4e 20%, #d73438 40%, #8f1418 52%, #c1282c 66%, #ff8f91 100%);
   background-size: 220% 100%, 100% 100%;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 1px 1px rgba(11, 31, 68, 0.18));
+  filter: drop-shadow(0 1px 1px rgba(122, 21, 25, 0.25));
   animation: d1-sweep 3.6s linear infinite;
 }
-/* On dark backgrounds: brighter metal */
+/* On dark backgrounds: same red metal, slightly brighter */
 .d1-metal-light {
   background-image:
     linear-gradient(115deg, transparent 34%, rgba(255, 255, 255, 0.75) 44%, #fff 50%, rgba(255, 255, 255, 0.75) 56%, transparent 66%),
-    linear-gradient(177deg, #e4eeff 0%, #93c5fd 24%, #60a5fa 44%, #2f6fe0 56%, #7fb4ff 72%, #e0ecff 100%);
+    linear-gradient(177deg, #ffc9ca 0%, #ff6b6f 22%, #ef4a4e 42%, #a8191e 54%, #e0363a 68%, #ffb0b2 100%);
   background-size: 220% 100%, 100% 100%;
   background-repeat: no-repeat;
   -webkit-background-clip: text;
@@ -36,7 +36,7 @@
 
 /* Static dark "brushed metal" — for big numbers */
 .d1-metal-ink {
-  background-image: linear-gradient(177deg, #5d6b85 0%, #1d2b4a 22%, #0b1f44 44%, #020817 54%, #1b2a4d 68%, #6c7a95 100%);
+  background-image: linear-gradient(177deg, #7c7c85 0%, #3a3a40 20%, #101013 42%, #000 52%, #26262b 66%, #6e6e77 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -44,7 +44,7 @@
 
 /* ---------- 2. Shimmering spaced tagline --------------------------------- */
 .d1-text-shine {
-  background-image: linear-gradient(110deg, rgba(11, 31, 68, 0.45) 0%, rgba(11, 31, 68, 0.45) 44%, #2563eb 49%, #0b1f44 51%, rgba(11, 31, 68, 0.45) 56%, rgba(11, 31, 68, 0.45) 100%);
+  background-image: linear-gradient(110deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.55) 44%, #fff 49%, #fff 51%, rgba(255, 255, 255, 0.55) 56%, rgba(255, 255, 255, 0.55) 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
@@ -112,7 +112,7 @@
   50% { transform: translate(28px, -22px) scale(1.08); }
 }
 .d1-dot-pan {
-  background-image: radial-gradient(rgba(11, 31, 68, 0.13) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(18, 13, 15, 0.12) 1px, transparent 1px);
   background-size: 22px 22px;
   animation: d1-dot-pan 6s linear infinite;
 }
@@ -122,8 +122,8 @@
 .d1-particle {
   position: absolute;
   border-radius: 9999px;
-  background: #60a5fa;
-  box-shadow: 0 0 10px rgba(37, 99, 235, 0.55);
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
   animation: d1-particle 8s ease-in-out infinite;
   animation-delay: var(--d, 0s);
 }
@@ -147,6 +147,32 @@
   0% { opacity: 0; transform: translateY(0); }
   30% { opacity: 1; }
   100% { opacity: 0; transform: translateY(10px); }
+}
+
+/* Twinkling starfield for dark heroes (Sumago-style) */
+.d1-stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1px 1px at 28% 62%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.4px 1.4px at 41% 27%, rgba(255,255,255,.8), transparent),
+    radial-gradient(1px 1px at 57% 74%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1.2px 1.2px at 66% 12%, rgba(255,255,255,.7), transparent),
+    radial-gradient(1px 1px at 79% 48%, rgba(255,255,255,.6), transparent),
+    radial-gradient(1.5px 1.5px at 90% 82%, rgba(255,255,255,.75), transparent),
+    radial-gradient(1px 1px at 6% 86%, rgba(255,255,255,.5), transparent),
+    radial-gradient(1px 1px at 47% 92%, rgba(255,255,255,.55), transparent),
+    radial-gradient(1.2px 1.2px at 95% 22%, rgba(255,255,255,.65), transparent);
+  background-size: 640px 420px;
+  animation: d1-twinkle 6s ease-in-out infinite;
+}
+.d1-stars-2 { background-size: 900px 560px; background-position: 120px 60px; animation-duration: 9s; animation-delay: -3s; }
+@keyframes d1-twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+/* soft red glow at the top of dark sections, as on Sumago */
+.d1-red-glow {
+  background-image: radial-gradient(46% 60% at 50% -10%, rgba(215, 52, 56, 0.24), transparent 70%);
 }
 
 /* ---------- 6. Challenge fly-in scene ------------------------------------ */
@@ -185,7 +211,7 @@
 .d1-beam {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(96, 165, 250, 0.9), transparent);
+  background: linear-gradient(90deg, transparent, rgba(239, 74, 78, 0.9), transparent);
   animation: d1-beam 14s ease-in-out infinite;
   animation-delay: var(--d, 0s);
 }
@@ -232,7 +258,7 @@
 }
 .d1-lift:hover {
   transform: translateY(-6px);
-  box-shadow: 0 24px 50px -18px rgba(37, 99, 235, 0.35);
+  box-shadow: 0 24px 50px -18px rgba(215, 52, 56, 0.32);
 }
 .d1-lift:hover .d1-icon { transform: rotate(-8deg) scale(1.1); }
 .d1-icon { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease; }
@@ -245,7 +271,7 @@
   inset: -1px;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(96, 165, 250, 0.2), rgba(37, 99, 235, 0.9));
+  background: linear-gradient(135deg, rgba(215, 52, 56, 0.9), rgba(255, 143, 145, 0.2), rgba(215, 52, 56, 0.9));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -258,7 +284,7 @@
 /* ---------- Accessibility: respect reduced motion ------------------------ */
 @media (prefers-reduced-motion: reduce) {
   .d1-metal, .d1-metal-light, .d1-text-shine, .d1-blob, .d1-dot-pan, .d1-particle, .d1-sweep-line,
-  .d1-mouse-dot, .d1-marquee, .d1-beam, .d1-flow, .d1-node { animation: none !important; }
+  .d1-mouse-dot, .d1-marquee, .d1-stars, .d1-beam, .d1-flow, .d1-node { animation: none !important; }
   .d1-word, .d1-fade-up { animation: none !important; opacity: 1; filter: none; transform: none; }
   .d1-reveal, .d1-fly, .d1-cloud-word { transition: none !important; opacity: 1 !important; filter: none !important; transform: none !important; }
   .d1-fly[data-state='past'], .d1-fly[data-state='upcoming'] { opacity: 0 !important; }
