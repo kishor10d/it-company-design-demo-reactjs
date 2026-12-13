@@ -23,13 +23,13 @@ export function CareersPage() {
             </Reveal>
           </div>
           <Reveal variant="right">
-            <div className="rounded-3xl bg-d1-ink p-8 md:p-10">
+            <div className="rounded-3xl bg-d1-ink p-5 sm:p-8 md:p-10">
               <div className="text-xs font-bold uppercase tracking-[.2em] text-red-300">Why join Xcel Tech?</div>
               <ul className="mt-6 space-y-3">
                 {careers.whyJoin.map((w) => {
                   const Icon = icons[w.icon];
                   return (
-                    <li key={w.text} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-d1-brand/60">
+                    <li key={w.text} className="group flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] p-3 transition hover:border-d1-brand/60 sm:gap-4 sm:p-4">
                       <span className="fx-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-d1-brand text-white"><Icon size={19} /></span>
                       <span className="font-medium text-white">{w.text}</span>
                     </li>
@@ -43,7 +43,7 @@ export function CareersPage() {
 
       <section id="apply" className="scroll-mt-24 bg-d1-mist py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <SectionHeading eyebrow="Apply" title={<>Interested in <Metal>joining us?</Metal></>} intro="Fill in your details below. Openings are listed here as they come up — you're welcome to apply anytime." />
             <div className="mt-8"><CareersForm /></div>
           </div>

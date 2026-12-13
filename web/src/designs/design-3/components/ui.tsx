@@ -62,7 +62,7 @@ export function PillButton({ href, children, dark = true, className = '' }: { hr
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link to={BASE} className="group flex shrink-0 items-center" aria-label={`${site.name} home`}>
-      <BrandLogo onDark={light} className="h-11 transition-transform duration-500 group-hover:scale-[1.03] md:h-[52px]" />
+      <BrandLogo onDark={light} className="h-9 transition-transform duration-500 group-hover:scale-[1.03] min-[360px]:h-11 md:h-[52px]" />
     </Link>
   );
 }

@@ -73,7 +73,7 @@ export function HomePage() {
       {/* ───────── Split hero ───────── */}
       <section className="relative -mt-24 overflow-hidden pt-24">
         <Backdrop />
-        <Container className="relative grid items-center gap-14 pb-24 pt-14 md:grid-cols-2 md:pt-20">
+        <Container className="relative grid items-center gap-14 pb-24 pt-14 md:pt-20 lg:grid-cols-2">
           <div>
             <span className="fx-fade-up inline-flex items-center gap-2 rounded-full border border-d2-indigo/40 bg-d2-indigo/10 px-3 py-1.5 font-mono text-xs text-d2-lilac">
               <PingDot /> {site.legalName} · your technology partner
@@ -95,7 +95,7 @@ export function HomePage() {
               ))}
             </ul>
           </div>
-          <div className="fx-fade-up" style={delay(400)}><ProjectConsole /></div>
+          <div className="fx-fade-up mx-auto w-full max-w-xl lg:max-w-none" style={delay(400)}><ProjectConsole /></div>
         </Container>
       </section>
 

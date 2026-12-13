@@ -32,7 +32,7 @@ export function Field({
   children: ReactNode;
 }) {
   return (
-    <div className={wide ? kit.wide : ''}>
+    <div className={`min-w-0 ${wide ? kit.wide : ''}`}>
       <label htmlFor={id} className={kit.label}>
         {label} {required ? <span className={kit.required}>*</span> : <span className={kit.optional}>(optional)</span>}
       </label>
@@ -69,7 +69,7 @@ export function ConsentBox({
   inputProps: InputHTMLAttributes<HTMLInputElement>;
 }) {
   return (
-    <div className={kit.wide}>
+    <div className={`min-w-0 ${kit.wide}`}>
       <label className={kit.consent}>
         <input type="checkbox" className={kit.checkbox} aria-invalid={!!error} {...inputProps} />
         <span>

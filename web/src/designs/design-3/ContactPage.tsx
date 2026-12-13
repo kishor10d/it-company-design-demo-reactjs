@@ -44,7 +44,7 @@ export function ContactPage() {
               </dl>
             </div>
           </aside>
-          <div className="md:col-span-7 md:col-start-6"><ContactForm /></div>
+          <div className="min-w-0 md:col-span-7 md:col-start-6"><ContactForm /></div>
         </Container>
       </section>
     </>

@@ -40,11 +40,11 @@ export function Header() {
             <a href={`mailto:${site.email}`} className="fx-underline">{site.email}</a>
             <span className="flex items-center gap-2">Taking on new projects <span className="h-2 w-2 rounded-full bg-d3-sage motion-safe:animate-pulse" /></span>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             <Link to={link(BASE, '/contact')} className="fx-btn-shine hidden rounded-full bg-d3-ink px-5 py-2.5 text-sm text-d3-cream transition hover:bg-d3-rust md:inline-block">
               Let&apos;s connect
             </Link>
-            <button onClick={() => setOpen(true)} className="rounded-full border border-d3-ink px-5 py-2.5 text-sm transition hover:bg-d3-ink hover:text-d3-cream" aria-expanded={open} aria-controls="d3-menu">
+            <button onClick={() => setOpen(true)} className="shrink-0 whitespace-nowrap rounded-full border border-d3-ink px-4 py-2.5 text-sm min-[360px]:px-5 transition hover:bg-d3-ink hover:text-d3-cream" aria-expanded={open} aria-controls="d3-menu">
               Menu ＋
             </button>
           </div>

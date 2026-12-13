@@ -41,7 +41,7 @@ export function CareersPage() {
               </div>
             </div>
           </div>
-          <div className="md:col-span-7 md:col-start-6"><CareersForm /></div>
+          <div className="min-w-0 md:col-span-7 md:col-start-6"><CareersForm /></div>
         </Container>
       </section>
     </>

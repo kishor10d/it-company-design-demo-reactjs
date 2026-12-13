@@ -28,7 +28,7 @@ export function CaseCarousel({ items, allHref }: { items: CaseStudy[]; allHref: 
             <div className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-300" /><i className="h-2.5 w-2.5 rounded-full bg-amber-300" /><i className="h-2.5 w-2.5 rounded-full bg-green-300" /></div>
             <div className="mt-4 grid grid-cols-3 gap-3">
               {c.modules.slice(0, 3).map((m) => (
-                <div key={m} className="grid h-14 place-items-center rounded bg-red-100 text-[10px] font-semibold text-d1-ink">{m}</div>
+                <div key={m} className="grid h-14 place-items-center rounded bg-red-100 text-[11px] font-semibold text-d1-ink">{m}</div>
               ))}
             </div>
             <div className="mt-3 h-[calc(100%-7.5rem)] rounded bg-neutral-100" />

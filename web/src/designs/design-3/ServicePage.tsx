@@ -56,9 +56,9 @@ export function ServicePage({ service }: { service: Service }) {
       </section>
 
       <Container className="py-20 md:py-28">
-        <div className="flex items-end justify-between border-b border-d3-ink pb-6">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-d3-ink pb-6">
           <h2 className="font-fraunces text-4xl md:text-6xl">More services</h2>
-          <PillButton href={link(BASE, '/services')} dark={false} className="px-5 py-2.5 text-sm">All services</PillButton>
+          <PillButton href={link(BASE, '/services')} dark={false} className="shrink-0 px-5 py-2.5 text-sm">All services</PillButton>
         </div>
         <ServiceRows items={others} />
       </Container>

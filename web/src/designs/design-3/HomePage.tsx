@@ -15,7 +15,7 @@ export function HomePage() {
       {/* ───────── Oversized hero ───────── */}
       <Container className="pb-12 pt-14 md:pt-20">
         <div className="fx-fade-up"><Label>{site.legalName} — your technology partner</Label></div>
-        <h1 className="mt-6 font-fraunces text-[64px] leading-[.92] tracking-[-0.03em] md:text-[150px]">
+        <h1 className="mt-6 font-fraunces text-[min(16.5vw,64px)] leading-[.92] tracking-[-0.03em] sm:text-[min(16vw,150px)]">
           <WordReveal text="Innovate." start={120} />
           <br />
           <WordReveal text="Transform." start={260} />

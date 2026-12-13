@@ -23,13 +23,13 @@ export function CareersPage() {
             </Reveal>
           </div>
           <Reveal variant="right">
-            <div className="rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[.06] to-white/[.01] p-6 glow md:p-8">
+            <div className="rounded-[28px] border border-white/10 bg-gradient-to-b from-white/[.06] to-white/[.01] p-4 glow sm:p-6 md:p-8">
               <Kicker>Why join Xcel Tech?</Kicker>
               <ul className="mt-5 space-y-2.5">
                 {careers.whyJoin.map((w, i) => {
                   const Icon = icons[w.icon];
                   return (
-                    <li key={w.text} className="fx-lift flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[.03] p-4 hover:border-d2-indigo/50">
+                    <li key={w.text} className="fx-lift flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[.03] p-3 hover:border-d2-indigo/50 sm:gap-4 sm:p-4">
                       <span className="fx-icon grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-d2-indigo to-d2-violet text-white"><Icon size={18} /></span>
                       <span className="text-slate-200">{w.text}</span>
                       <span className="ml-auto font-mono text-[11px] text-slate-600">0{i + 1}</span>
@@ -44,7 +44,7 @@ export function CareersPage() {
 
       <section id="apply" className="scroll-mt-28 border-t border-white/5 py-16 md:py-24">
         <Container className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <SectionHead no="02" kicker="Apply" title={<>Interested in <span className="fx-metal-light">joining us?</span></>} intro="Fill in your details below. Openings are listed here as they come up — you're welcome to apply anytime." />
             <div className="mt-8"><CareersForm /></div>
           </div>

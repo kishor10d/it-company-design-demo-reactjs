@@ -118,7 +118,7 @@ export function ApproachSection({ className = 'py-16 md:py-24' }: { className?: 
 /** Six core values in a grid (light or dark). */
 export function CoreValuesGrid({ dark = false }: { dark?: boolean }) {
   return (
-    <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3">
       {coreValues.map((v, i) => {
         const Icon = icons[v.icon];
         return (

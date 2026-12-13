@@ -39,7 +39,7 @@ export function PageHero({
         ))}
       </nav>
       <div className="fx-fade-up mt-8" style={delay(80)}><Label className="text-d3-rust">{label}</Label></div>
-      <h1 className="mt-5 max-w-5xl font-fraunces text-[46px] leading-[.95] tracking-[-0.03em] md:text-[104px]">
+      <h1 className="mt-5 max-w-5xl font-fraunces text-[min(12.5vw,46px)] leading-[.95] tracking-[-0.03em] sm:text-[min(9vw,64px)] md:text-[min(11vw,104px)]">
         <WordReveal text={title} start={120} step={80} />
         {em && (
           <>

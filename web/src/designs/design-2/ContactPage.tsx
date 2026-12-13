@@ -31,7 +31,7 @@ export function ContactPage() {
 
       <section id="enquiry" className="scroll-mt-28 pb-20 md:pb-28">
         <Container className="grid gap-10 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+          <div className="min-w-0 lg:col-span-2">
             <SectionHead kicker="Business enquiry" title="Tell us about your requirement" intro={contact.paragraphs[2]} />
             <div className="mt-8"><ContactForm /></div>
           </div>

@@ -99,7 +99,7 @@ export function CaseStudiesSection() {
               {c.metrics.map((m) => (
                 <div key={m.label} className="rounded-xl border border-white/10 bg-white/[.03] p-3">
                   <div className="font-grotesk text-xl font-bold text-white">{m.value}</div>
-                  <div className="font-mono text-[10px] uppercase">{m.label}</div>
+                  <div className="font-mono text-[11px] uppercase">{m.label}</div>
                 </div>
               ))}
             </div>

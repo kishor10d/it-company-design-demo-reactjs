@@ -147,7 +147,7 @@ export function ApproachRow() {
 /** Six core values as glass tiles. */
 export function CoreValues({ cols = 3 }: { cols?: 2 | 3 }) {
   return (
-    <div className={`grid grid-cols-2 gap-3 ${cols === 3 ? 'md:grid-cols-3' : ''}`}>
+    <div className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${cols === 3 ? 'md:grid-cols-3' : ''}`}>
       {coreValues.map((v, i) => {
         const Icon = icons[v.icon];
         return (
