@@ -1,5 +1,4 @@
-import { Suspense, useRef, type ReactNode } from 'react';
-import { DesignSwitcher } from '@/shared/components/DesignSwitcher';
+import { useRef, type ReactNode } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { useStaggerReveal } from './components/effects';
@@ -14,9 +13,6 @@ export function Shell({ children }: { children: ReactNode }) {
       <Header />
       <main ref={mainRef}>{children}</main>
       <Footer />
-      <Suspense fallback={null}>
-        <DesignSwitcher />
-      </Suspense>
     </div>
   );
 }

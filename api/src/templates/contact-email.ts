@@ -18,21 +18,16 @@ function rows(data: ContactPayload): Array<[string, string]> {
   return [
     ['Full name', data.fullName],
     ['Company', data.company],
-    ['Work email', data.email],
-    ['Mobile', data.mobile],
-    ['Industry', data.industry],
-    ['Services', data.services.join(', ')],
-    ['Timeline', data.timeline],
-    ['Budget', data.budget],
+    ['Email', data.email],
+    ['Contact number', data.mobile],
+    ['Service', data.service],
   ];
 }
 
 /** Email the business receives. */
 export function enquiryEmail(data: ContactPayload, meta: Meta) {
   const when = meta.submittedAt.toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-  const subject = `New enquiry: ${data.fullName} (${data.company}) — ${data.services[0]}${
-    data.services.length > 1 ? ` +${data.services.length - 1}` : ''
-  }`;
+  const subject = `New enquiry: ${data.fullName} (${data.company}) — ${data.service}`;
 
   const tableRows = rows(data)
     .map(
@@ -44,7 +39,7 @@ export function enquiryEmail(data: ContactPayload, meta: Meta) {
 
   const html = `<!doctype html><html><body style="margin:0;background:#f1f4f8;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
   <div style="max-width:640px;margin:24px auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #e6eaf0">
-    <div style="background:#0B1F44;color:#fff;padding:20px 24px"><div style="font-size:12px;letter-spacing:.12em;opacity:.7">WEBSITE ENQUIRY</div>
+    <div style="background:#0B1F44;color:#fff;padding:20px 24px"><div style="font-size:12px;letter-spacing:.12em;opacity:.7">WEBSITE ENQUIRY · XCEL TECH</div>
       <div style="font-size:20px;font-weight:700;margin-top:4px">${escapeHtml(data.fullName)} · ${escapeHtml(data.company)}</div></div>
     <table style="width:100%;border-collapse:collapse;font-size:14px">${tableRows}</table>
     <div style="padding:18px 24px"><div style="font-weight:600;margin-bottom:8px">The problem</div>
@@ -79,14 +74,12 @@ export function autoReplyEmail(data: ContactPayload, companyName: string) {
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:12px;padding:28px;border:1px solid #e6eaf0;line-height:1.6">
     <p>Hi ${escapeHtml(first)},</p>
     <p>Thank you for reaching out to <strong>${escapeHtml(companyName)}</strong>. We've received your enquiry about
-      <strong>${escapeHtml(data.services.join(', '))}</strong> and a specialist will get back to you within one business day.</p>
+      <strong>${escapeHtml(data.service)}</strong> and a specialist will get back to you within one business day.</p>
     <p style="margin:20px 0 6px;font-weight:600">What you told us</p>
     <div style="background:#f6f8fb;border-radius:8px;padding:14px;font-size:14px">${nl2br(data.message)}</div>
     <p style="margin-top:20px">If anything is urgent, simply reply to this email.</p>
     <p>Regards,<br>Team ${escapeHtml(companyName)}</p>
   </div></body></html>`;
-  const text = `Hi ${first},\n\nThank you for reaching out to ${companyName}. We've received your enquiry about ${data.services.join(
-    ', ',
-  )} and a specialist will get back to you within one business day.\n\nWhat you told us:\n${data.message}\n\nIf anything is urgent, simply reply to this email.\n\nRegards,\nTeam ${companyName}`;
+  const text = `Hi ${first},\n\nThank you for reaching out to ${companyName}. We've received your enquiry about ${data.service} and a specialist will get back to you within one business day.\n\nWhat you told us:\n${data.message}\n\nIf anything is urgent, simply reply to this email.\n\nRegards,\nTeam ${companyName}`;
   return { subject, html, text };
 }

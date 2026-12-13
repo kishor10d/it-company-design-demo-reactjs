@@ -22,10 +22,7 @@ export function Header() {
             <a href={`mailto:${site.email}`} className="flex items-center gap-1.5 hover:text-white"><Mail size={13} /> {site.email}</a>
             <a href={site.phoneHref} className="flex items-center gap-1.5 hover:text-white"><Phone size={13} /> {site.phone}</a>
           </div>
-          <div className="flex gap-6">
-            {site.certifications.map((c) => <span key={c}>{c}</span>)}
-            <a href={site.partnerUrl} className="hover:text-white">Become a partner →</a>
-          </div>
+          <div className="tracking-wide text-neutral-400">{site.tagline}</div>
         </div>
       </div>
 
@@ -34,20 +31,21 @@ export function Header() {
           <Logo />
 
           <nav className="hidden items-center gap-1 text-sm font-semibold text-d1-ink lg:flex">
+            <Link to={link(BASE, '/')} className="rounded-lg px-4 py-2.5 hover:bg-d1-mist">Home</Link>
             {navGroups.map((g) => (
               <div key={g.label} className="group relative">
                 <button className="flex items-center gap-1 rounded-lg px-4 py-2.5 hover:bg-d1-mist" aria-haspopup="true">
                   {g.label} <ChevronDown size={15} className="transition group-hover:rotate-180" />
                 </button>
-                <div className="invisible absolute left-0 top-full w-80 translate-y-2 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
+                <div className="invisible absolute left-0 top-full w-[22rem] translate-y-2 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <div className="rounded-2xl border border-neutral-200 bg-white p-2 shadow-xl shadow-neutral-200/70">
                     {g.items.map((item) => (
                       <Link
                         key={item.label}
                         to={link(BASE, item.path)}
-                        className={`block rounded-xl px-4 py-3 hover:bg-d1-tint ${item.sub ? 'ml-4 border-l-2 border-red-100 py-2' : ''}`}
+                        className="block rounded-xl px-4 py-2.5 hover:bg-d1-tint"
                       >
-                        <div className={item.sub ? 'text-[13px] font-medium text-neutral-600' : 'text-d1-ink'}>{item.label}</div>
+                        <div className="text-d1-ink">{item.label}</div>
                         {item.description && <div className="mt-0.5 text-xs font-normal text-neutral-500">{item.description}</div>}
                       </Link>
                     ))}
@@ -55,7 +53,6 @@ export function Header() {
                 </div>
               </div>
             ))}
-            <Link to={link(BASE, '/blog')} className="rounded-lg px-4 py-2.5 hover:bg-d1-mist">Blog</Link>
             <Link to={link(BASE, '/careers')} className="rounded-lg px-4 py-2.5 hover:bg-d1-mist">Careers</Link>
           </nav>
 
@@ -80,6 +77,7 @@ export function Header() {
               <Logo />
               <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-d1-ink"><X size={26} /></button>
             </div>
+            <Link to={link(BASE, '/')} onClick={() => setOpen(false)} className="mt-7 block font-semibold text-d1-ink">Home</Link>
             {navGroups.map((g) => (
               <div key={g.label} className="mt-7">
                 <div className="text-xs font-bold tracking-[.18em] text-d1-brand uppercase">{g.label}</div>
@@ -89,7 +87,7 @@ export function Header() {
                       <Link
                         to={link(BASE, item.path)}
                         onClick={() => setOpen(false)}
-                        className={`block rounded-lg py-2 font-semibold text-d1-ink ${item.sub ? 'pl-4 text-sm font-medium text-neutral-600' : ''}`}
+                        className="block rounded-lg py-2 font-semibold text-d1-ink"
                       >
                         {item.label}
                       </Link>

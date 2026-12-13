@@ -1,2 +1,2 @@
-/** Route root for this design. Change to '' when it becomes the live site. */
-export const BASE = '/design-1';
+/** Route root for the site. Design 1 is now the live site, served from "/". */
+export const BASE = '';

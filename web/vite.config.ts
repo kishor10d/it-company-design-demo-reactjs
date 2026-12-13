@@ -11,4 +11,15 @@ export default defineConfig({
   },
   server: { port: 3000 },
   preview: { port: 3000 },
+  build: {
+    rollupOptions: {
+      output: {
+        // keep rarely-changing libraries in their own cached chunks
+        manualChunks: {
+          react: ['react', 'react-dom', 'react-router'],
+          forms: ['react-hook-form', '@hookform/resolvers', 'zod'],
+        },
+      },
+    },
+  },
 });

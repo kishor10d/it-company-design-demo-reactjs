@@ -1,12 +1,13 @@
-# Nexora website — 3 design proposals (React + Vite + Express)
+# Xcel Tech website (React + Vite + Express)
 
-Placeholder brand: **Nexora**. Replace with the client's details in `web/src/shared/data/site.ts`.
+**Xcel Tech — Innovate. Transform. Excel.** Content comes from the client document
+`Xcel_Tech_Website_Content.docx`; all of it lives in `web/src/shared/data/`.
 
 ```
 rana/
-├── web/                 React 19 + TypeScript + Vite 6 + React Router 7 + Tailwind CSS v3 — all 3 designs
-├── api/                 Express 5 mail API (TypeScript, Nodemailer) — contact form → email
-├── packages/shared/     Zod contact-form schema used by BOTH web and api
+├── web/                 React 19 + TypeScript + Vite 6 + React Router 7 + Tailwind CSS v3 — the website
+├── api/                 Express 5 mail API (TypeScript, Nodemailer) — enquiry form → email
+├── packages/shared/     Zod enquiry-form schema used by BOTH web and api
 ├── website-analysis/    Reference site analysis (56 pages)
 └── design-mockups/      Original PNG mockups
 ```
@@ -28,59 +29,81 @@ npm run dev:api     # http://localhost:5000  (GET /api/health)
 npm run dev:web     # http://localhost:3000
 ```
 
-Open http://localhost:3000 → choose a design. A switcher bar (bottom-left) jumps between the
-3 designs on the same page.
+Open http://localhost:3000.
 
-| URL | What it is |
+| URL | Page |
 |---|---|
-| `/` | Design chooser for the client |
-| `/design-N` | Home |
-| `/design-N/solutions` | Services index |
-| `/design-N/solutions/[slug]` | **Service detail template** (6 sample services) |
-| `/design-N/contact` | Contact page with the 4-step enquiry form |
-| `/design-N/about`, `/team`, `/careers`, … | "Designed after sign-off" placeholder pages (so menu links work) |
+| `/` | Home |
+| `/about` · `/team` · `/careers` | Who we are (About us, Our team, Careers) |
+| `/services` | All services + "Our approach" |
+| `/services/<slug>` | Service detail (one per entry in `services.ts`) |
+| `/contact` | Contact details + business enquiry form |
+| `/privacy` · `/terms` | "Coming soon" placeholders until the client supplies the text |
 
-`N` = 1 Corporate Clean · 2 Dark Tech · 3 Editorial Modern.
+Old demo links (`/design-1/...`, `/solutions/...`, `/home`) redirect to the new URLs.
 
 ## How it is organised
 
 ```
 web/
-├── index.html                   single HTML page (Vite entry)
+├── index.html                   single HTML page (Vite entry, title, favicon)
+├── public/                      favicon.svg, logo.svg (full logo), logo-mark.svg (icon only)
 ├── vite.config.ts               dev server on :3000, "@" alias → src
-├── tailwind.config.js           colours + fonts for the 3 designs
+├── tailwind.config.js           colours (d1-* tokens) + font
 └── src/
     ├── main.tsx                 fonts, CSS, <RouterProvider>
-    ├── routes.tsx               ALL routes (React Router); each design is lazy-loaded
-    ├── pages/                   DesignChooser, NotFound
-    ├── designs/design-N/        ALL markup for one design
-    │   ├── index.ts             exports Shell, HomePage, SolutionsPage, ServicePage, ContactPage, ComingSoonPage
-    │   └── components/          Header, Footer, ContactForm, ui …
-    └── shared/                  written once, used by all designs
-        ├── data/                site, nav, services, industries, caseStudies, home
-        ├── hooks/useContactForm.ts   4-step form logic (react-hook-form + zod)
-        ├── lib/api.ts           POST to the Express API (uses VITE_API_URL)
-        └── components/          Seo (title/meta), CountUp, DesignSwitcher
+    ├── routes.tsx               ALL routes (React Router)
+    ├── designs/design-1/        ALL page markup (the chosen design)
+    │   ├── *Page.tsx            Home, About, Team, Careers, Services, Service, Contact, ComingSoon/NotFound
+    │   ├── effects.css          text-lighting, reveal and hover effects
+    │   └── components/          Header, Footer, Logo, blocks, ContactForm, CareersForm,
+    │                            OptionalSections (hidden sections), effects, ui
+    └── shared/
+        ├── data/content.ts      page copy: about, vision, mission, values, team, careers, approach, contact
+        ├── data/site.ts         company details: name, emails, phone, website, address, socials
+        ├── data/services.ts     the 6 services (add one → /services/<slug> works automatically)
+        ├── data/nav.ts          header/footer menus
+        ├── features.ts          switches for hidden sections (see below)
+        ├── hooks/               useContactForm (enquiry), useCareersForm (careers)
+        └── lib/api.ts           POST to the Express API (uses VITE_API_URL)
 ```
 
-* **Content** lives only in `shared/data/*`. Add a service → add an object to `services.ts`; `/design-N/solutions/<slug>` works immediately in every design.
-* **Menu**: `shared/data/nav.ts` — each dropdown shows 1–2 sample sub-pages (`sub: true`).
-* **SEO**: each route sets its own `<title>`/description via `<Seo>` (React 19 puts them in `<head>`). This is a client-rendered SPA, so search engines that don't run JavaScript see only `index.html` — if SEO becomes critical later, add pre-rendering (e.g. `vite-react-ssg`) or move to a framework with SSR.
-* **Fonts** are self-hosted via `@fontsource` (no Google Fonts call).
-* **Windows Application Control friendly**: no SWC/lightningcss/oxide native binaries. Babel-based React plugin, Tailwind v3 (pure JS) and Rollup's WASM build (`overrides` in the root `package.json`).
+* **Edit text** in `shared/data/*` only — pages handle layout.
+* **Still missing from the client:** office address (`site.address`), office hours, social links, leadership
+  profiles (`team.members` in `content.ts` — the grid appears automatically), privacy policy and terms text.
+  The document also says the service list must be confirmed before publishing.
+* **Hidden sections** — built, styled, switched off until there is real content. Turn one on in
+  `shared/features.ts` after filling its data: `challengesScene`, `stats`, `industries`, `caseStudies`,
+  `testimonials`. Their placeholder data is marked DRAFT in `site.ts`, `industries.ts`, `caseStudies.ts`, `content.ts`.
+* **Logo**: an "X" whose rising stroke becomes an up-right arrow, on a red tile. React version in
+  `components/Logo.tsx`; SVG files in `web/public/`.
+* **SEO**: each route sets its own `<title>`/description via `<Seo>`. Client-rendered SPA — add pre-rendering
+  (e.g. `vite-react-ssg`) if SEO becomes critical. `noindex` stays on until launch (see "Going live").
+* **Fonts** are self-hosted via `@fontsource` (Plus Jakarta Sans).
+* **Windows Application Control friendly**: no SWC/lightningcss/oxide native binaries. Babel-based React plugin,
+  Tailwind v3 (pure JS) and Rollup's WASM build (`overrides` in the root `package.json`).
 
-## Contact form & API
+## Forms
 
-1. Browser: 4 steps (About you → Industry → What you need → The problem), each step validated with
-   the shared Zod schema before moving on.
-2. `POST {NEXT_PUBLIC_API_URL}/api/contact` (JSON).
+### Business enquiry (Contact page) → API
+1. Fields from the client document: Full name, Company name, Email, Contact number, Service interested in,
+   Message, plus a privacy-policy consent box (remove it from `ContactForm.tsx` + the schema if not needed).
+2. `POST {VITE_API_URL}/api/contact` (JSON), validated with the shared Zod schema in the browser.
 3. API: Helmet, CORS whitelist (`CORS_ORIGIN`), 20 kb body limit, per-IP rate limit, honeypot check,
    **the same Zod schema again** (server-side), then Nodemailer sends:
    * the enquiry to `CONTACT_TO` (Reply-To = visitor, so you can reply directly)
    * an auto-reply to the visitor (`AUTO_REPLY_ENABLED=true`; failure never blocks the enquiry)
-4. Field errors from the server are mapped back onto the form and it jumps to the right step.
+4. Field errors from the server are shown next to the right fields.
 
-Responses: `200 {ok:true,message}` · `400 {ok:false,message,errors:{field:msg}}` · `429` rate limited · `500`.
+Responses: `200 {ok:true,message}` · `400 {ok:false,message,errors:{field:msg}}` · `429` rate limited · `503` mail not configured · `500`.
+
+If only the website is hosted (no API), the form shows a friendly error with the email address `info@xceltech.in`.
+
+### Careers form → email app (no backend yet)
+Name, Email, Phone, Position, Resume (PDF/DOC/DOCX, max 2 MB), Message, consent. Everything is validated in the
+browser; submitting opens the visitor's email app addressed to `HR@xceltech.in` with the details filled in and
+asks them to attach the resume. To accept uploads on the server later, add a `/api/careers` endpoint
+(multipart) and swap the `submit` function in `web/src/shared/hooks/useCareersForm.ts`.
 
 **SMTP examples** (`api/.env`):
 * Gmail / Google Workspace: `smtp.gmail.com`, port `587`, `SMTP_SECURE=false`, an **App Password** (not the normal password).
@@ -98,20 +121,18 @@ Mail settings are **optional**: the API always starts (no SMTP check at start-up
 | `npm run typecheck` | type-checks shared, api and web |
 | `npm start -w api` / `npm run preview -w web` | run production builds |
 
-## After the client picks a design (example: design 2)
+## Going live
 
-1. In `web/src/routes.tsx` serve design 2 at `/`: replace the three `designRoutes(...)` lines with `designRoutes('/', D2)` and remove the chooser route + `src/pages/DesignChooser.tsx` + `public/previews`.
-2. Set `BASE = ''` in `web/src/designs/design-2/config.ts`; delete `src/designs/design-1` and `design-3`.
-3. Remove `<DesignSwitcher />` from `designs/design-2/Shell.tsx`.
-4. SEO: remove the `noindex` meta in `web/index.html` and change `public/robots.txt` to `Allow: /`.
-5. Build the remaining main pages (About, Team, Life, Careers, Industries, Innovation, How we deliver, Case studies, Blog) and their templates, replacing the `*` placeholder route.
+1. Fill the missing content listed above.
+2. SEO: remove the `noindex` meta in `web/index.html` and change `public/robots.txt` to `Allow: /`.
+3. Set `VITE_API_URL` (web) and the SMTP settings + `CONTACT_TO=info@xceltech.in` (api) if the enquiry form should send mail.
 
 ## Deploy to Vercel (two projects from one GitHub repo)
 
 | Vercel project | Root Directory | Framework preset | Environment variables |
 |---|---|---|---|
-| `nexora-api` | `api` | Express (auto-detected) | `CORS_ORIGIN`, `SMTP_*`, `MAIL_FROM`, `CONTACT_TO`, `AUTO_REPLY_ENABLED`, `COMPANY_NAME` |
-| `nexora-web` | `web` | Vite (auto-detected) | `VITE_API_URL` = the API project's URL |
+| `xceltech-api` | `api` | Express (auto-detected) | `CORS_ORIGIN`, `SMTP_*`, `MAIL_FROM`, `CONTACT_TO`, `AUTO_REPLY_ENABLED`, `COMPANY_NAME` |
+| `xceltech-web` | `web` | Vite (auto-detected) | `VITE_API_URL` = the API project's URL |
 
 * The API runs as one Vercel Function from `api/src/app.ts` (default export). Its build compiles
   `packages/shared` to JavaScript first (`npm run build` in `api`).
