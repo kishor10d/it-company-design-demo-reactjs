@@ -43,7 +43,7 @@ export function Footer() {
             </div>
           ))}
           <div>
-            <div className="text-xs uppercase tracking-[.2em] opacity-70">Office</div>
+            <div className="text-xs uppercase tracking-[.2em] opacity-70">Head office</div>
             <div className="mt-3">{site.address || site.legalName}</div>
             {site.socials.length > 0 && (
               <div className="mt-3 flex flex-col">{site.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:underline">{s.label}</a>)}</div>

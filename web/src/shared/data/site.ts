@@ -17,7 +17,8 @@ export const site = {
   phone: '+91 96840 18767',
   phoneHref: 'tel:+919684018767',
   /** Not provided yet in the client document. */
-  address: '' as string,
+  /** Head office. */
+  address: '15/2/1, 2nd Floor, Shanti Plaza, Karve Nagar, Pune, Maharashtra, India – 411052' as string,
   addressPlaceholder: 'Office address will be published soon',
   /** Office hours — not provided yet (hidden while empty). */
   hours: '' as string,

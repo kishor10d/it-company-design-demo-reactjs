@@ -10,7 +10,7 @@ export function ContactPage() {
     { label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { label: 'Phone', value: site.phone, href: site.phoneHref },
     { label: 'Website', value: site.website, href: site.websiteUrl },
-    { label: 'Address', value: site.address || site.addressPlaceholder },
+    { label: 'Head office', value: site.address || site.addressPlaceholder },
   ];
 
   return (

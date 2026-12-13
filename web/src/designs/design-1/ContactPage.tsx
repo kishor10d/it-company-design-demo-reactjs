@@ -11,7 +11,7 @@ export function ContactPage() {
     { icon: Mail, label: 'Email', value: site.email, href: `mailto:${site.email}` },
     { icon: Phone, label: 'Phone', value: site.phone, href: site.phoneHref },
     { icon: Globe, label: 'Website', value: site.website, href: site.websiteUrl },
-    { icon: MapPin, label: 'Address', value: site.address || site.addressPlaceholder },
+    { icon: MapPin, label: 'Head office', value: site.address || site.addressPlaceholder },
   ];
 
   return (
