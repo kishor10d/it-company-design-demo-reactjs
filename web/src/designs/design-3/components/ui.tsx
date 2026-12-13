@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { ReactNode } from 'react';
 import { site } from '@/shared/data/site';
-import { LogoMark } from '@/shared/components/LogoMark';
+import { BrandLogo } from '@/shared/components/BrandLogo';
 import { Reveal, useInView } from '@/shared/motion';
 import { BASE } from '../config';
 
@@ -58,14 +58,11 @@ export function PillButton({ href, children, dark = true, className = '' }: { hr
   );
 }
 
-/** Copper mark + serif wordmark. */
+/** Official Xcel Tech logo. `light` = on a dark background (the full-screen menu). */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to={BASE} className="group flex items-center gap-2.5" aria-label={`${site.name} home`}>
-      <LogoMark size={34} from="#E8774F" to="#9A3414" stroke="#F4EFE6" radius={6} className="shrink-0 transition-transform duration-500 group-hover:-rotate-6" />
-      <span className={`font-fraunces text-2xl font-semibold tracking-tight ${light ? 'text-d3-cream' : ''}`}>
-        Xcel Tech<span className="text-d3-rust">.</span>
-      </span>
+    <Link to={BASE} className="group flex shrink-0 items-center" aria-label={`${site.name} home`}>
+      <BrandLogo onDark={light} className="h-11 transition-transform duration-500 group-hover:scale-[1.03] md:h-[52px]" />
     </Link>
   );
 }

@@ -89,8 +89,11 @@ web/
 * **Hidden sections** — built, styled, switched off until there is real content. Turn one on in
   `shared/features.ts` after filling its data: `challengesScene`, `stats`, `industries`, `caseStudies`,
   `testimonials`. Their placeholder data is marked DRAFT in `site.ts`, `industries.ts`, `caseStudies.ts`, `content.ts`.
-* **Logo**: an "X" whose rising stroke becomes an up-right arrow, on a red tile
-  (`shared/components/LogoMark.tsx`; SVG files in `web/public/`). Designs 2 and 3 show it in their own palette.
+* **Logo**: the client's official logo (`branding/Xcel Tech Corporate Logo.png`), rendered by
+  `shared/components/BrandLogo.tsx` from `web/public/brand/`: the full logo (with tagline) and a compact one
+  (without the tagline, for headers), each with a `-light` version for dark backgrounds (navy text turned white,
+  mark unchanged). Browser/phone icons: `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`.
+  PNG copies for documents and email are in `branding/exports/`.
 * **Effects** live once in `shared/motion/` and read their colours from the design's theme class
   (`fx-theme-d1/d2/d3` in `themes.css`). Every animation switches off for visitors who prefer reduced motion.
 * **SEO**: each route sets its own `<title>`/description via `<Seo>`. Client-rendered SPA — add pre-rendering

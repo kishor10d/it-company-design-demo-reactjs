@@ -42,9 +42,8 @@ export function Footer() {
       <Container className="py-14">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-4">
-            <Logo />
+            <Logo tagline />
             <p className="mt-4 max-w-xs text-sm">{site.subline}</p>
-            <div className="mt-4 font-mono text-xs text-slate-500">{site.tagline}</div>
             {site.socials.length > 0 && (
               <div className="mt-4 flex flex-wrap gap-3 font-mono text-xs">
                 {site.socials.map((s) => <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">{s.label}</a>)}

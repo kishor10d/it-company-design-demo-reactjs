@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import type { ReactNode } from 'react';
 import { site } from '@/shared/data/site';
-import { LogoMark } from '@/shared/components/LogoMark';
+import { BrandLogo } from '@/shared/components/BrandLogo';
 import { Particles, Reveal } from '@/shared/motion';
 import { BASE } from '../config';
 
@@ -62,14 +62,11 @@ export function Chip({ children, active = false }: { children: ReactNode; active
   );
 }
 
-/** Mark in the Dark Tech blue → violet + lowercase grotesk wordmark. */
-export function Logo({ size = 32 }: { size?: number }) {
+/** Official Xcel Tech logo (light version — Design 2 is dark throughout). */
+export function Logo({ tagline = false }: { tagline?: boolean }) {
   return (
-    <Link to={BASE} className="group flex items-center gap-2.5" aria-label={`${site.name} home`}>
-      <LogoMark size={size} from="#60A5FA" to="#8B5CF6" radius={9} className="shrink-0 transition-transform duration-500 group-hover:-rotate-6 group-hover:scale-105" />
-      <span className="font-grotesk text-lg font-bold lowercase tracking-tight text-white">
-        xcel<span className="text-grad">tech</span>
-      </span>
+    <Link to={BASE} className="group flex shrink-0 items-center" aria-label={`${site.name} home`}>
+      <BrandLogo onDark tagline={tagline} className={`transition-transform duration-500 group-hover:scale-[1.03] ${tagline ? 'h-20 md:h-24' : 'h-10 md:h-12'}`} />
     </Link>
   );
 }
