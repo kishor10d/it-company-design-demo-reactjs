@@ -19,29 +19,29 @@ export function HomePage() {
       <section className="relative overflow-hidden bg-d1-night">
         <HeroBackdrop />
         <div className="relative mx-auto max-w-5xl px-5 pb-32 pt-16 text-center md:px-8 md:pb-40 md:pt-24">
-          <span className="d1-fade-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
+          <span className="fx-fade-up inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/90 backdrop-blur">
             <PingDot /> {site.legalName} · Your technology partner
           </span>
 
           <h1 className="mt-6 text-5xl font-extrabold leading-[1.05] tracking-tight text-white md:text-7xl">
             <WordReveal text="Innovate. Transform." start={150} />{' '}
-            <span className="d1-word" style={{ ['--d' as string]: '330ms' }}>
-              <span className="d1-metal-light">Excel.</span>
+            <span className="fx-word" style={{ ['--d' as string]: '330ms' }}>
+              <span className="fx-metal-light">Excel.</span>
             </span>
           </h1>
 
-          <p className="d1-fade-up mx-auto mt-6 max-w-2xl text-base text-white/70 md:text-xl" style={{ ['--d' as string]: '700ms' }}>
+          <p className="fx-fade-up mx-auto mt-6 max-w-2xl text-base text-white/70 md:text-xl" style={{ ['--d' as string]: '700ms' }}>
             {site.subline}
           </p>
-          <div className="d1-fade-up mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={{ ['--d' as string]: '850ms' }}>
+          <div className="fx-fade-up mt-9 flex flex-col justify-center gap-3 sm:flex-row" style={{ ['--d' as string]: '850ms' }}>
             <Button href={link(BASE, '/contact')}>Discuss your project <ArrowRight size={16} /></Button>
             <Button href={site.phoneHref} variant="ghost-light"><Phone size={16} /> {site.phone}</Button>
           </div>
 
-          <p className="d1-fade-up d1-text-shine mt-12 text-sm font-bold uppercase tracking-[0.32em] md:text-lg" style={{ ['--d' as string]: '1050ms' }}>
+          <p className="fx-fade-up fx-text-shine mt-12 text-sm font-bold uppercase tracking-[0.32em] md:text-lg" style={{ ['--d' as string]: '1050ms' }}>
             Technology · Innovation · Excellence
           </p>
-          <div className="d1-fade-up mt-8" style={{ ['--d' as string]: '1250ms' }}><ScrollMouse /></div>
+          <div className="fx-fade-up mt-8" style={{ ['--d' as string]: '1250ms' }}><ScrollMouse /></div>
         </div>
       </section>
 
@@ -57,7 +57,7 @@ export function HomePage() {
                   const Icon = icons[m.icon];
                   return (
                     <li key={m.title} className="group flex items-start gap-4 p-6">
-                      <span className="d1-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red-50 text-d1-brand group-hover:bg-d1-brand group-hover:text-white"><Icon size={20} /></span>
+                      <span className="fx-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-red-50 text-d1-brand group-hover:bg-d1-brand group-hover:text-white"><Icon size={20} /></span>
                       <span>
                         <span className="block font-bold text-d1-ink">{m.title}</span>
                         <span className="mt-0.5 block text-sm">{m.text}</span>
@@ -122,7 +122,7 @@ export function HomePage() {
       <ApproachSection />
 
       {/* ───────── Core values (dark) ───────── */}
-      <section className="d1-red-glow relative overflow-hidden bg-d1-ink py-16 md:py-24">
+      <section className="fx-glow relative overflow-hidden bg-d1-ink py-16 md:py-24">
         <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-d1-brand/25 blur-[120px]" aria-hidden />
         <Container className="relative grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:items-center">
           <SectionHeading light eyebrow="Core values" title={<>What we <Metal light>stand for</Metal></>} intro="The principles behind every project, every team decision and every client relationship." />

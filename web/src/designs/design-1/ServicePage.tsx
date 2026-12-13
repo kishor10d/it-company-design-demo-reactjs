@@ -34,9 +34,9 @@ export function ServicePage({ service }: { service: Service }) {
         <Container className="grid items-center gap-12 lg:grid-cols-2">
           <Reveal variant="left">
             <div className="relative grid aspect-[4/3] place-items-center overflow-hidden rounded-3xl bg-gradient-to-br from-d1-tint via-white to-red-50">
-              <div className="d1-dot-pan pointer-events-none absolute inset-0 opacity-60" aria-hidden />
+              <div className="fx-dot-pan pointer-events-none absolute inset-0 opacity-60" aria-hidden />
               <span className="pointer-events-none absolute -bottom-6 -right-2 select-none text-[10rem] font-extrabold leading-none text-d1-brand/10">{service.no}</span>
-              <span className="d1-icon relative grid h-28 w-28 place-items-center rounded-3xl bg-d1-brand text-white shadow-2xl shadow-red-600/40"><Icon size={52} strokeWidth={1.6} /></span>
+              <span className="fx-icon relative grid h-28 w-28 place-items-center rounded-3xl bg-d1-brand text-white shadow-2xl shadow-red-600/40"><Icon size={52} strokeWidth={1.6} /></span>
             </div>
           </Reveal>
           <div>

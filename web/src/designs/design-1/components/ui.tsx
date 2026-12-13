@@ -43,7 +43,7 @@ export function Button({ href, children, variant = 'primary', className = '' }: 
     white: 'bg-white text-d1-brand hover:bg-red-50',
     'ghost-light': 'border border-white/40 text-white hover:bg-white/10',
   }[variant];
-  const cls = `d1-btn-shine inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 font-semibold transition duration-300 hover:-translate-y-0.5 ${styles} ${className}`;
+  const cls = `fx-btn-shine inline-flex items-center justify-center gap-2 rounded-lg px-7 py-3.5 font-semibold transition duration-300 hover:-translate-y-0.5 ${styles} ${className}`;
   return /^(tel:|mailto:|https?:)/.test(href) ? (
     <a href={href} className={cls}>{children}</a>
   ) : (

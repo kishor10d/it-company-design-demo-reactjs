@@ -28,7 +28,7 @@ export function StatsCard() {
           <dl className="grid grid-cols-2 divide-neutral-200 rounded-2xl border border-neutral-200 bg-white shadow-xl shadow-neutral-200/60 md:grid-cols-4 md:divide-x">
             {stats.map((s) => (
               <div key={s.label} className="p-6 text-center md:p-8">
-                <dd className="d1-metal-ink text-4xl font-extrabold tracking-tight md:text-5xl"><CountUp value={s.value} suffix={s.suffix} /></dd>
+                <dd className="fx-metal-ink text-4xl font-extrabold tracking-tight md:text-5xl"><CountUp value={s.value} suffix={s.suffix} /></dd>
                 <dt className="mt-1 text-sm">{s.label}</dt>
               </div>
             ))}
@@ -44,7 +44,7 @@ export function ChallengesSection() {
   if (!features.challengesScene) return null;
   return (
     <section className="relative bg-gradient-to-b from-neutral-50 to-white">
-      <div className="d1-dot-pan pointer-events-none absolute inset-0 opacity-40" aria-hidden />
+      <div className="fx-dot-pan pointer-events-none absolute inset-0 opacity-40" aria-hidden />
       <ChallengeScene
         items={challenges}
         heading={
@@ -75,9 +75,9 @@ export function IndustriesSection() {
             {row.map((ind) => {
               const Icon = icons[ind.icon];
               return (
-                <div key={ind.slug} className="d1-lift group relative flex h-36 w-72 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-gradient-to-br from-white to-d1-tint p-5">
+                <div key={ind.slug} className="fx-lift group relative flex h-36 w-72 shrink-0 flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-gradient-to-br from-white to-d1-tint p-5">
                   <span className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-d1-brand/10 transition-transform duration-700 group-hover:scale-150" />
-                  <span className="d1-icon relative grid h-11 w-11 place-items-center rounded-xl bg-d1-brand text-white shadow-lg shadow-red-600/30"><Icon size={20} /></span>
+                  <span className="fx-icon relative grid h-11 w-11 place-items-center rounded-xl bg-d1-brand text-white shadow-lg shadow-red-600/30"><Icon size={20} /></span>
                   <span className="relative font-bold text-d1-ink">{ind.name}</span>
                 </div>
               );
@@ -93,7 +93,7 @@ export function IndustriesSection() {
 export function CaseStudiesSection() {
   if (!features.caseStudies) return null;
   return (
-    <section className="d1-red-glow relative overflow-hidden bg-d1-ink py-16 text-neutral-300 md:py-24">
+    <section className="fx-glow relative overflow-hidden bg-d1-ink py-16 text-neutral-300 md:py-24">
       <FlowLines />
       <Container className="relative">
         <Reveal><CaseCarousel items={caseStudies} allHref={link(BASE, '/contact')} /></Reveal>
@@ -125,7 +125,7 @@ export function TestimonialsSection() {
         <div className="mt-16 grid gap-6 md:grid-cols-3">
           {testimonials.map((t, i) => (
             <Reveal key={i} delay={i * 120}>
-              <figure className="d1-lift h-full rounded-2xl border border-neutral-200 bg-white p-7">
+              <figure className="fx-lift h-full rounded-2xl border border-neutral-200 bg-white p-7">
                 <div className="flex gap-0.5 text-amber-400">{Array.from({ length: 5 }).map((_, k) => <Star key={k} size={16} fill="currentColor" />)}</div>
                 <blockquote className="mt-4 text-d1-ink">“{t.quote}”</blockquote>
                 <figcaption className="mt-6 text-sm font-bold text-d1-ink">{t.name}<span className="block text-xs font-normal">{t.role}, {t.company}</span></figcaption>

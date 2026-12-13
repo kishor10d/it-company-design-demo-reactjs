@@ -31,7 +31,7 @@ export function PageHero({
     <section className="relative overflow-hidden bg-d1-night">
       <HeroBackdrop particles={10} />
       <Container className="relative py-20 md:py-28">
-        <nav className="d1-fade-up text-xs text-white/50" aria-label="Breadcrumb">
+        <nav className="fx-fade-up text-xs text-white/50" aria-label="Breadcrumb">
           <Link to={BASE || '/'} className="hover:text-white">Home</Link>
           {crumbs.map((c) => (
             <Fragment key={c.label}>
@@ -40,22 +40,22 @@ export function PageHero({
             </Fragment>
           ))}
         </nav>
-        <div className="d1-fade-up mt-6 text-xs font-bold uppercase tracking-[.2em] text-red-300" style={{ ['--d' as string]: '80ms' }}>{eyebrow}</div>
+        <div className="fx-fade-up mt-6 text-xs font-bold uppercase tracking-[.2em] text-red-300" style={{ ['--d' as string]: '80ms' }}>{eyebrow}</div>
         <h1 className="mt-3 max-w-4xl text-4xl font-extrabold leading-[1.1] tracking-tight text-white md:text-6xl">
           <WordReveal text={title} start={120} />
           {metal && (
             <>
               {' '}
-              <span className="d1-word" style={{ ['--d' as string]: `${120 + words * 70}ms` }}>
-                <span className="d1-metal-light">{metal}</span>
+              <span className="fx-word" style={{ ['--d' as string]: `${120 + words * 70}ms` }}>
+                <span className="fx-metal-light">{metal}</span>
               </span>
             </>
           )}
         </h1>
         {intro && (
-          <div className="d1-fade-up mt-6 max-w-2xl text-base text-white/70 md:text-lg" style={{ ['--d' as string]: '700ms' }}>{intro}</div>
+          <div className="fx-fade-up mt-6 max-w-2xl text-base text-white/70 md:text-lg" style={{ ['--d' as string]: '700ms' }}>{intro}</div>
         )}
-        {children && <div className="d1-fade-up mt-8" style={{ ['--d' as string]: '850ms' }}>{children}</div>}
+        {children && <div className="fx-fade-up mt-8" style={{ ['--d' as string]: '850ms' }}>{children}</div>}
       </Container>
     </section>
   );
@@ -71,10 +71,10 @@ export function ServiceGrid({ items = services }: { items?: Service[] }) {
           <Reveal key={s.slug} delay={(i % 3) * 110}>
             <Link
               to={link(BASE, `/services/${s.slug}`)}
-              className="d1-lift d1-glow-border group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white p-7 shadow-sm"
+              className="fx-lift fx-glow-border group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white p-7 shadow-sm"
             >
               <span className="pointer-events-none absolute right-5 top-3 select-none text-6xl font-extrabold text-neutral-100 transition-colors duration-500 group-hover:text-red-50">{s.no}</span>
-              <div className="d1-icon relative grid h-12 w-12 place-items-center rounded-xl bg-red-50 text-d1-brand group-hover:bg-d1-brand group-hover:text-white"><Icon size={22} /></div>
+              <div className="fx-icon relative grid h-12 w-12 place-items-center rounded-xl bg-red-50 text-d1-brand group-hover:bg-d1-brand group-hover:text-white"><Icon size={22} /></div>
               <h3 className="relative mt-5 text-lg font-bold text-d1-ink">{s.name}</h3>
               <p className="relative mt-2 flex-1 text-sm leading-relaxed">{s.text}</p>
               <div className="relative mt-5 inline-flex items-center gap-1 text-sm font-semibold text-d1-brand transition-all group-hover:gap-2">Learn more <ArrowRight size={15} /></div>
@@ -94,7 +94,7 @@ export function ApproachSection({ className = 'py-16 md:py-24' }: { className?: 
         <SectionHeading center eyebrow="Our approach" title={<>From understanding to <Metal>ongoing support</Metal></>} />
         <ol className="relative mt-14 grid gap-8 md:grid-cols-5 md:gap-4">
           <div className="absolute left-[10%] right-[10%] top-7 hidden h-0.5 overflow-hidden bg-red-100 md:block" aria-hidden>
-            <div className="d1-sweep-line h-full w-1/3 bg-gradient-to-r from-transparent via-d1-brand to-transparent" />
+            <div className="fx-sweep-line h-full w-1/3 bg-gradient-to-r from-transparent via-d1-brand to-transparent" />
           </div>
           {approach.map((s, i) => {
             const Icon = icons[s.icon];
@@ -124,11 +124,11 @@ export function CoreValuesGrid({ dark = false }: { dark?: boolean }) {
         return (
           <Reveal key={v.title} delay={(i % 3) * 100}>
             <div
-              className={`d1-lift group flex h-full items-center gap-4 rounded-2xl p-5 md:p-6 ${
-                dark ? 'border border-white/10 bg-white/[0.04] hover:border-d1-brand/60 hover:bg-white/[0.07]' : 'd1-glow-border border border-neutral-200 bg-white'
+              className={`fx-lift group flex h-full items-center gap-4 rounded-2xl p-5 md:p-6 ${
+                dark ? 'border border-white/10 bg-white/[0.04] hover:border-d1-brand/60 hover:bg-white/[0.07]' : 'fx-glow-border border border-neutral-200 bg-white'
               }`}
             >
-              <span className="d1-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-d1-brand text-white shadow-lg shadow-red-600/30"><Icon size={20} /></span>
+              <span className="fx-icon grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-d1-brand text-white shadow-lg shadow-red-600/30"><Icon size={20} /></span>
               <span className={`font-bold ${dark ? 'text-white' : 'text-d1-ink'}`}>{v.title}</span>
             </div>
           </Reveal>

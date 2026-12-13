@@ -29,7 +29,7 @@ export function TeamPage() {
             <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {team.members.map((m, i) => (
                 <Reveal key={m.name} delay={(i % 4) * 100}>
-                  <div className="d1-lift d1-glow-border h-full overflow-hidden rounded-2xl border border-neutral-200 bg-white">
+                  <div className="fx-lift fx-glow-border h-full overflow-hidden rounded-2xl border border-neutral-200 bg-white">
                     {m.photo ? (
                       <img src={m.photo} alt={m.name} className="aspect-square w-full object-cover" loading="lazy" />
                     ) : (

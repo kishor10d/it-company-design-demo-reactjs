@@ -22,7 +22,7 @@ export function CaseCarousel({ items, allHref }: { items: CaseStudy[]; allHref: 
         </div>
       </div>
 
-      <div key={c.slug} className="d1-fade-up mt-12 grid overflow-hidden rounded-2xl bg-d1-ink-2 md:grid-cols-2" aria-live="polite">
+      <div key={c.slug} className="fx-fade-up mt-12 grid overflow-hidden rounded-2xl bg-d1-ink-2 md:grid-cols-2" aria-live="polite">
         <div className="relative h-56 bg-gradient-to-br from-d1-brand to-[#EF4A4E] md:h-auto md:min-h-[360px]">
           <div className="absolute inset-6 rounded-xl bg-white/90 p-5 shadow-2xl md:inset-8">
             <div className="flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-red-300" /><i className="h-2.5 w-2.5 rounded-full bg-amber-300" /><i className="h-2.5 w-2.5 rounded-full bg-green-300" /></div>

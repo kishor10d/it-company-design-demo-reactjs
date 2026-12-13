@@ -34,7 +34,7 @@ export function AboutPage() {
             </div>
           </Reveal>
           <Reveal variant="right">
-            <div className="d1-glow-border h-full rounded-3xl border border-neutral-200 bg-white p-8 md:p-10">
+            <div className="fx-glow-border h-full rounded-3xl border border-neutral-200 bg-white p-8 md:p-10">
               <span className="grid h-12 w-12 place-items-center rounded-xl bg-red-50 text-d1-brand"><Target size={22} /></span>
               <div className="mt-6"><Eyebrow>Our mission</Eyebrow></div>
               <ol className="mt-5 space-y-4">

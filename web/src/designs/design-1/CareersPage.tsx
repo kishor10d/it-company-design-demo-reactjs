@@ -30,7 +30,7 @@ export function CareersPage() {
                   const Icon = icons[w.icon];
                   return (
                     <li key={w.text} className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-4 transition hover:border-d1-brand/60">
-                      <span className="d1-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-d1-brand text-white"><Icon size={19} /></span>
+                      <span className="fx-icon grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-d1-brand text-white"><Icon size={19} /></span>
                       <span className="font-medium text-white">{w.text}</span>
                     </li>
                   );
@@ -49,7 +49,7 @@ export function CareersPage() {
           </div>
           <aside>
             <Reveal>
-              <div className="d1-lift rounded-2xl border border-neutral-200 bg-white p-7">
+              <div className="fx-lift rounded-2xl border border-neutral-200 bg-white p-7">
                 <div className="text-xs font-bold uppercase tracking-[.2em] text-d1-brand">Prefer email?</div>
                 <p className="mt-3 text-sm">{careers.applyText}</p>
                 <a href={`mailto:${site.careersEmail}`} className="mt-3 flex items-center gap-2 text-lg font-bold text-d1-ink hover:text-d1-brand"><Mail size={18} /> {site.careersEmail}</a>

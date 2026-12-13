@@ -16,12 +16,12 @@ export function PreFooterCta() {
       <Container>
         <Reveal variant="scale">
           <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-d1-brand to-d1-brand-dark p-10 text-center md:p-16">
-            <div className="d1-blob -left-16 -top-16 h-64 w-64 bg-rose-300/40" aria-hidden />
-            <div className="d1-blob -bottom-20 -right-10 h-72 w-72 bg-red-300/40" style={{ animationDuration: '15s' }} aria-hidden />
+            <div className="fx-blob -left-16 -top-16 h-64 w-64 bg-rose-300/40" aria-hidden />
+            <div className="fx-blob -bottom-20 -right-10 h-72 w-72 bg-red-300/40" style={{ animationDuration: '15s' }} aria-hidden />
             <div className="stripes pointer-events-none absolute inset-0 opacity-30" aria-hidden />
             <div className="relative">
               <h2 className="text-3xl font-extrabold tracking-tight text-white md:text-5xl">
-                Have a requirement? <span className="d1-text-shine">Let&apos;s talk.</span>
+                Have a requirement? <span className="fx-text-shine">Let&apos;s talk.</span>
               </h2>
               <p className="mx-auto mt-4 max-w-xl text-red-100">{contact.cta.replace(/^Have a requirement\?\s*/, '')}</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

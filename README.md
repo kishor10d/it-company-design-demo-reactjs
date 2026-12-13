@@ -40,7 +40,19 @@ Open http://localhost:3000.
 | `/contact` | Contact details + business enquiry form |
 | `/privacy` · `/terms` | "Coming soon" placeholders until the client supplies the text |
 
-Old demo links (`/design-1/...`, `/solutions/...`, `/home`) redirect to the new URLs.
+### Three designs for the client review
+
+| Design | Where | Look |
+|---|---|---|
+| 1 · Corporate (live site) | `/` | red on near-black & white, Plus Jakarta Sans |
+| 2 · Dark Tech | `/design-2/...` | indigo → violet on near-black, Space Grotesk + JetBrains Mono |
+| 3 · Editorial | `/design-3/...` | rust on cream, Fraunces serif + Inter |
+
+All three have the same pages, content, forms, hidden sections and effects (each in its own colours).
+A floating switcher (bottom-left) jumps between them while staying on the same page — turn it off
+with `designSwitcher: false` in `web/src/shared/features.ts`. Designs 2 and 3 load only when visited.
+
+Old demo links (`/design-1/...`, `/solutions/...`, `/design-N/solutions/...`, `/home`) redirect to the new URLs.
 
 ## How it is organised
 
@@ -53,11 +65,10 @@ web/
 └── src/
     ├── main.tsx                 fonts, CSS, <RouterProvider>
     ├── routes.tsx               ALL routes (React Router)
-    ├── designs/design-1/        ALL page markup (the chosen design)
+    ├── designs/design-N/        ALL page markup for one design (1 = live site, 2, 3 = review copies)
+    │   ├── index.ts             exports Shell + the 9 pages the router needs
     │   ├── *Page.tsx            Home, About, Team, Careers, Services, Service, Contact, ComingSoon/NotFound
-    │   ├── effects.css          text-lighting, reveal and hover effects
-    │   └── components/          Header, Footer, Logo, blocks, ContactForm, CareersForm,
-    │                            OptionalSections (hidden sections), effects, ui
+    │   └── components/          Header, Footer, ui, blocks, forms/formKit, OptionalSections (hidden sections)
     └── shared/
         ├── data/content.ts      page copy: about, vision, mission, values, team, careers, approach, contact
         ├── data/site.ts         company details: name, emails, phone, website, address, socials
@@ -65,6 +76,9 @@ web/
         ├── data/nav.ts          header/footer menus
         ├── features.ts          switches for hidden sections (see below)
         ├── hooks/               useContactForm (enquiry), useCareersForm (careers)
+        ├── motion/              shared effects (metal text, reveals, marquee, scroll scene…) + per-design colours (themes.css)
+        ├── components/forms/    the two forms, written once; each design passes its own styling ("FormKit")
+        ├── data/designs.ts      the three designs and their URLs (used by the switcher)
         └── lib/api.ts           POST to the Express API (uses VITE_API_URL)
 ```
 
@@ -75,11 +89,14 @@ web/
 * **Hidden sections** — built, styled, switched off until there is real content. Turn one on in
   `shared/features.ts` after filling its data: `challengesScene`, `stats`, `industries`, `caseStudies`,
   `testimonials`. Their placeholder data is marked DRAFT in `site.ts`, `industries.ts`, `caseStudies.ts`, `content.ts`.
-* **Logo**: an "X" whose rising stroke becomes an up-right arrow, on a red tile. React version in
-  `components/Logo.tsx`; SVG files in `web/public/`.
+* **Logo**: an "X" whose rising stroke becomes an up-right arrow, on a red tile
+  (`shared/components/LogoMark.tsx`; SVG files in `web/public/`). Designs 2 and 3 show it in their own palette.
+* **Effects** live once in `shared/motion/` and read their colours from the design's theme class
+  (`fx-theme-d1/d2/d3` in `themes.css`). Every animation switches off for visitors who prefer reduced motion.
 * **SEO**: each route sets its own `<title>`/description via `<Seo>`. Client-rendered SPA — add pre-rendering
   (e.g. `vite-react-ssg`) if SEO becomes critical. `noindex` stays on until launch (see "Going live").
-* **Fonts** are self-hosted via `@fontsource` (Plus Jakarta Sans).
+* **Fonts** are self-hosted via `@fontsource` (Plus Jakarta Sans; Inter, Space Grotesk, Fraunces and JetBrains Mono
+  for Designs 2 and 3 — remove those with the designs once the client has chosen).
 * **Windows Application Control friendly**: no SWC/lightningcss/oxide native binaries. Babel-based React plugin,
   Tailwind v3 (pure JS) and Rollup's WASM build (`overrides` in the root `package.json`).
 
@@ -123,6 +140,10 @@ Mail settings are **optional**: the API always starts (no SMTP check at start-up
 
 ## Going live
 
+0. Once the client has chosen: set `designSwitcher: false` in `shared/features.ts`. To drop the unused designs,
+   delete `src/designs/design-2` / `design-3`, their two `designRoutes(...)` lines in `src/routes.tsx`, and the
+   extra fonts in `src/main.tsx`. (If the client picks Design 2 or 3, serve it at `/` by changing its
+   `designRoutes` base to `''` and its `config.ts` `BASE` to `''`.)
 1. Fill the missing content listed above.
 2. SEO: remove the `noindex` meta in `web/index.html` and change `public/robots.txt` to `Allow: /`.
 3. Set `VITE_API_URL` (web) and the SMTP settings + `CONTACT_TO=info@xceltech.in` (api) if the enquiry form should send mail.

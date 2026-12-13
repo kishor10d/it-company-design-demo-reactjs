@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Effect colours per design. Each design's Shell puts its theme class on the
+   page wrapper; motion.css reads these variables.
+   ========================================================================== */
+
+/* Design 1 — Corporate Clean: Sumago-style red on near-black & white */
+.fx-theme-d1 {
+  --fx-accent: #d73438;
+  --fx-metal: linear-gradient(177deg, #ffb3b4 0%, #ef4a4e 20%, #d73438 40%, #8f1418 52%, #c1282c 66%, #ff8f91 100%);
+  --fx-metal-light: linear-gradient(177deg, #ffc9ca 0%, #ff6b6f 22%, #ef4a4e 42%, #a8191e 54%, #e0363a 68%, #ffb0b2 100%);
+  --fx-metal-shadow: rgba(122, 21, 25, 0.25);
+  --fx-metal-ink: linear-gradient(177deg, #7c7c85 0%, #3a3a40 20%, #101013 42%, #000 52%, #26262b 66%, #6e6e77 100%);
+  --fx-glow: rgba(215, 52, 56, 0.24);
+  --fx-dot: rgba(18, 13, 15, 0.12);
+  --fx-beam: rgba(239, 74, 78, 0.9);
+  --fx-line: #ef4a4e;
+  --fx-node: #ff8f91;
+  --fx-lift-shadow: rgba(215, 52, 56, 0.32);
+  --fx-border: linear-gradient(135deg, rgba(215, 52, 56, 0.9), rgba(255, 143, 145, 0.2), rgba(215, 52, 56, 0.9));
+  --fx-muted: rgba(18, 13, 15, 0.8);
+  --fx-progress-off: #d4d4d4;
+}
+
+/* Design 2 — Dark Tech: indigo → violet chrome on near-black */
+.fx-theme-d2 {
+  --fx-accent: #7c6cff;
+  --fx-metal: linear-gradient(177deg, #e0e7ff 0%, #a5b4fc 20%, #6d72ff 40%, #4c1d95 52%, #a855f7 66%, #f0abfc 100%);
+  --fx-metal-light: linear-gradient(177deg, #eef2ff 0%, #c7d2fe 20%, #8b93ff 40%, #5b21b6 53%, #b26cf9 67%, #f5d0fe 100%);
+  --fx-metal-shadow: rgba(76, 29, 149, 0.35);
+  --fx-metal-ink: linear-gradient(177deg, #ffffff 0%, #e2e8f0 30%, #94a3b8 52%, #cbd5e1 70%, #ffffff 100%);
+  --fx-glow: rgba(91, 108, 255, 0.28);
+  --fx-dot: rgba(165, 180, 252, 0.14);
+  --fx-beam: rgba(165, 180, 252, 0.95);
+  --fx-line: #8b93ff;
+  --fx-node: #c4b5fd;
+  --fx-particle: rgba(199, 210, 254, 0.9);
+  --fx-particle-glow: rgba(124, 108, 255, 0.8);
+  --fx-lift-shadow: rgba(91, 108, 255, 0.45);
+  --fx-border: linear-gradient(135deg, rgba(96, 165, 250, 0.9), rgba(168, 85, 247, 0.25), rgba(167, 139, 250, 0.9));
+  --fx-muted: rgba(226, 232, 240, 0.75);
+  --fx-progress-off: rgba(255, 255, 255, 0.18);
+}
+
+/* Design 3 — Editorial Modern: copper/rust on cream */
+.fx-theme-d3 {
+  --fx-accent: #d9542b;
+  --fx-metal: linear-gradient(177deg, #f6c3a8 0%, #e8774f 20%, #d9542b 40%, #7f2a10 52%, #c4471f 66%, #f3a07c 100%);
+  --fx-metal-light: linear-gradient(177deg, #fbd9c6 0%, #f29a74 22%, #e86f45 42%, #9a3414 54%, #dd5a2f 68%, #f8b897 100%);
+  --fx-metal-shadow: rgba(127, 42, 16, 0.2);
+  --fx-metal-ink: linear-gradient(177deg, #6b6255 0%, #2e2a25 30%, #141414 52%, #3a352e 70%, #6b6255 100%);
+  --fx-glow: rgba(217, 84, 43, 0.22);
+  --fx-dot: rgba(20, 20, 20, 0.12);
+  --fx-beam: rgba(232, 119, 79, 0.9);
+  --fx-line: #e8774f;
+  --fx-node: #f3a07c;
+  --fx-particle: rgba(244, 239, 230, 0.85);
+  --fx-particle-glow: rgba(217, 84, 43, 0.5);
+  --fx-lift-shadow: rgba(20, 20, 20, 0.22);
+  --fx-border: linear-gradient(135deg, rgba(217, 84, 43, 0.9), rgba(107, 127, 94, 0.3), rgba(217, 84, 43, 0.9));
+  --fx-muted: rgba(20, 20, 20, 0.75);
+  --fx-progress-off: rgba(20, 20, 20, 0.18);
+}

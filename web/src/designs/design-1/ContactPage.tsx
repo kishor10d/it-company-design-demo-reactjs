@@ -61,7 +61,7 @@ export function ContactPage() {
               </div>
             </Reveal>
             <Reveal delay={120}>
-              <div className="d1-glow-border rounded-2xl border border-neutral-200 p-7">
+              <div className="fx-glow-border rounded-2xl border border-neutral-200 p-7">
                 <div className="text-lg font-bold text-d1-ink">Have a requirement?</div>
                 <p className="mt-2 text-sm">{contact.cta.replace(/^Have a requirement\?\s*/, '')}</p>
               </div>
