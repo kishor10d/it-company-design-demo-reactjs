@@ -34,7 +34,7 @@ Open http://localhost:3000.
 | URL | Page |
 |---|---|
 | `/` | Home |
-| `/about` · `/team` · `/careers` | Who we are (About us, Our team, Careers) |
+| `/about` · `/team` · `/life` · `/careers` | Who we are (About us, Our team, Life at Xcel Tech, Careers) |
 | `/services` | All services + "Our approach" |
 | `/services/<slug>` | Service detail (one per entry in `services.ts`) |
 | `/contact` | Contact details + business enquiry form |
@@ -83,6 +83,9 @@ web/
 ```
 
 * **Edit text** in `shared/data/*` only — pages handle layout.
+* **Life at Xcel Tech photos**: every photo is a placeholder until real ones are added — put the files in
+  `web/public/life/` and set `src` on the entries in `shared/data/life.ts` (the caption is the alt text).
+  Current job openings go in `openings` in the same file; while it's empty the page shows a "send your resume" note.
 * **Still missing from the client:** office address (`site.address`), office hours, social links, leadership
   profiles (`team.members` in `content.ts` — the grid appears automatically), privacy policy and terms text.
   The document also says the service list must be confirmed before publishing.

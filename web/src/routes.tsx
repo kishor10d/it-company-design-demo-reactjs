@@ -4,6 +4,7 @@ import { getService, type Service } from '@/shared/data/services';
 import { upcomingPages } from '@/shared/data/nav';
 import { about, careers, contact, servicesIntro, team } from '@/shared/data/content';
 import { site } from '@/shared/data/site';
+import { life } from '@/shared/data/life';
 import { Seo } from '@/shared/components/Seo';
 import { DesignSwitcher } from '@/shared/components/DesignSwitcher';
 import * as Design1 from '@/designs/design-1';
@@ -14,6 +15,7 @@ type DesignModule = {
   HomePage: ComponentType;
   AboutPage: ComponentType;
   TeamPage: ComponentType;
+  LifePage: ComponentType;
   CareersPage: ComponentType;
   ServicesPage: ComponentType;
   ServicePage: ComponentType<{ service: Service }>;
@@ -45,6 +47,7 @@ function designRoutes(base: string, source: DesignModule | (() => Promise<Design
     HomePage: part('HomePage'),
     AboutPage: part('AboutPage'),
     TeamPage: part('TeamPage'),
+    LifePage: part('LifePage'),
     CareersPage: part('CareersPage'),
     ServicesPage: part('ServicesPage'),
     ServicePage: part('ServicePage'),
@@ -63,7 +66,8 @@ function designRoutes(base: string, source: DesignModule | (() => Promise<Design
           </Suspense>
         </D.Shell>
         <DesignSwitcher />
-        <ScrollRestoration />
+        {/* key by path: a fresh page load must start at the top, not reuse another page's scroll */}
+        <ScrollRestoration getKey={(loc) => loc.pathname} />
       </Suspense>
     );
   }
@@ -103,6 +107,7 @@ function designRoutes(base: string, source: DesignModule | (() => Promise<Design
       { index: true, element: <><Seo title={`${site.name} — ${site.tagline}`} absoluteTitle description={site.description} /><D.HomePage /></> },
       { path: 'about', element: <><Seo title="About us" description={about.paragraphs[1]} /><D.AboutPage /></> },
       { path: 'team', element: <><Seo title="Our team" description={team.paragraphs[0]} /><D.TeamPage /></> },
+      { path: 'life', element: <><Seo title={life.title} description={life.heroIntro} /><D.LifePage /></> },
       { path: 'careers', element: <><Seo title="Careers" description={careers.paragraphs[1]} /><D.CareersPage /></> },
       { path: 'services', element: <><Seo title="Services" description={servicesIntro.paragraphs[0]} /><D.ServicesPage /></> },
       { path: 'services/:slug', element: <ServiceRoute /> },

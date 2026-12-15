@@ -10,6 +10,7 @@ export const navGroups: NavGroup[] = [
     items: [
       { label: 'About us', path: '/about', description: 'Our story, vision, mission and values' },
       { label: 'Our team', path: '/team', description: 'The people behind Xcel Tech' },
+      { label: 'Life at Xcel Tech', path: '/life', description: 'Our culture, moments and milestones' },
       { label: 'Careers', path: '/careers', description: 'Build your future with us' },
     ],
   },
