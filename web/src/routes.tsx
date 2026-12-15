@@ -24,14 +24,38 @@ type DesignModule = {
   NotFoundPage: ComponentType;
 };
 
-/** Smooth scroll to #hash targets (e.g. /careers#apply). */
+const scrollBehavior = (): ScrollBehavior =>
+  window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+/**
+ * Scrolling to #targets (e.g. "Apply now" → #apply):
+ * - links to another page with a #hash (/careers#apply) scroll there after it renders;
+ * - same-page "#..." links scroll smoothly instead of jumping.
+ * Page-wide `scroll-behavior: smooth` is deliberately NOT used — it would also animate
+ * the Back button's scroll restoration from the top of the page.
+ */
 function useHashScroll() {
   const { hash, pathname } = useLocation();
   useEffect(() => {
     if (!hash) return;
     const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' }));
   }, [hash, pathname]);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.('a[href^="#"]');
+      const id = a?.getAttribute('href')?.slice(1);
+      const el = id ? document.getElementById(decodeURIComponent(id)) : null;
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      history.replaceState(history.state, '', `#${id}`);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
 }
 
 /**

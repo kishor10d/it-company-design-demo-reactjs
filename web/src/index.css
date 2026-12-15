@@ -6,7 +6,8 @@
 
 html {
   -webkit-font-smoothing: antialiased;
-  scroll-behavior: smooth;
+  /* No page-wide smooth scrolling: it made the router's scroll restoration (Back button)
+     animate from the top. Same-page links (#apply, #enquiry) scroll smoothly via routes.tsx. */
 }
 
 @layer utilities {
