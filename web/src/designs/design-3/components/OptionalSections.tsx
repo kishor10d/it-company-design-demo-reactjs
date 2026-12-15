@@ -82,7 +82,7 @@ export function IndustriesSection() {
   if (!features.industries) return null;
   return (
     <Container className="py-20 md:py-28">
-      <Label>Industries we know from the inside</Label>
+      <Label>Industries we serve</Label>
       <Reveal>
         <p className="mt-6 font-fraunces text-3xl leading-[1.3] md:text-5xl">
           {industries.map((ind, i) => (

@@ -67,7 +67,7 @@ export function IndustriesSection() {
   return (
     <section className="overflow-hidden py-16 md:py-24">
       <Container>
-        <SectionHeading center eyebrow="Industries" title={<>Domain depth across <Metal>{industries.length} sectors</Metal></>} />
+        <SectionHeading center eyebrow="Industries we serve" title={<>Technology solutions for <Metal>every sector</Metal></>} />
       </Container>
       <div className="mt-12 space-y-5">
         {[industries.slice(0, half), industries.slice(half)].map((row, r) => (

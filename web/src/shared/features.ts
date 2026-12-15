@@ -1,17 +1,17 @@
 /**
- * Switches.
- * These sections are built and styled but have NO content from the client yet,
- * so they are hidden. Add real content (see shared/data/*) and flip a switch to true.
+ * Switches for optional sections.
+ * Sections set to false are built and styled but still have placeholder content
+ * (see shared/data/*) — add the real content first, then flip the switch to true.
  */
 export const features = {
   /** Floating "Corporate / Dark Tech / Editorial" switcher for the client review (bottom-left). */
   designSwitcher: true,
-  /** Home: pinned "Challenges we solve" scroll scene (uses draft copy in data/content.ts). */
-  challengesScene: false,
+  /** Home: pinned "Challenges we solve" scroll scene (general challenges in data/content.ts). */
+  challengesScene: true,
   /** Home: statistics card (needs real numbers in data/site.ts → stats). */
   stats: false,
-  /** Home: industries marquee (data/industries.ts). */
-  industries: false,
+  /** Home: "Industries we serve" (data/industries.ts — list to be confirmed by the client). */
+  industries: true,
   /** Home: case-study carousel (data/caseStudies.ts). */
   caseStudies: false,
   /** Home: client logos + testimonials (data/site.ts). */

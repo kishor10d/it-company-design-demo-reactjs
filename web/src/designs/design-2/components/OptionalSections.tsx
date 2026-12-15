@@ -54,7 +54,7 @@ export function IndustriesSection() {
   return (
     <section className="py-16 md:py-24">
       <Container>
-        <SectionHead kicker="Sectors" title="Built for your industry" />
+        <SectionHead kicker="Industries we serve" title={<>Built for <span className="fx-metal-light">your industry.</span></>} />
         <div className="mt-10 flex flex-wrap gap-3">
           {industries.map((ind, i) => (
             <Reveal key={ind.slug} delay={i * 40}>
